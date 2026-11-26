@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@type": ["LegalService", "LocalBusiness"],
+  "@id": "https://www.fchamberslaw.com/#firm",
+  "name": "F Chambers Attorneys at Law",
+  "alternateName": ["F Chambers", "F Chambers Law"],
+  "description": "Providenciales law firm advising local and international clients on Turks and Caicos real estate, business and corporate law, immigration and work permits, litigation, criminal defence, employment, family law, and wills and probate.",
+  "url": "https://www.fchamberslaw.com/",
+  "logo": "https://www.fchamberslaw.com/wp-content/uploads/2025/05/logo.png",
+  "image": "https://www.fchamberslaw.com/wp-content/uploads/2025/05/logo.png",
+  "telephone": "+1-649-339-6275",
+  "email": "FIRM_TO_CONFIRM@fchamberslaw.com",
+  "priceRange": "$$$",
+  "currenciesAccepted": "USD",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "FIRM TO CONFIRM (2nd Floor, St. John's House OR Unit 007 Emily House), 1105 Leeward Highway",
+    "addressLocality": "Providenciales",
+    "postalCode": "TKCA 1ZZ",
+    "addressCountry": "TC"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 21.7786, "longitude": -72.2346 },
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:FIRM_TO_CONFIRM",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:30",
+    "closes": "17:00"
+  }],
+  "contactPoint": [
+    { "@type": "ContactPoint", "contactType": "new client enquiries", "telephone": "+1-649-339-6275", "areaServed": ["TC", "US", "CA", "GB"], "availableLanguage": ["English"] },
+    { "@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+1-649-331-6275", "url": "https://wa.me/16493316275" }
+  ],
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Turks and Caicos Islands" },
+    { "@type": "City", "name": "Providenciales" },
+    { "@type": "City", "name": "Grand Turk" }
+  ],
+  "founder": { "@id": "https://www.fchamberslaw.com/about/mark-anthony-fulford/#person" },
+  "knowsAbout": [
+    "Turks and Caicos real estate law", "Conveyancing", "Stamp duty", "Crown land",
+    "Turks and Caicos immigration law", "Work permits", "Permanent residence", "Immigration Act 2026",
+    "Company formation", "Corporate governance", "Regulatory compliance", "Anti-money laundering",
+    "Captive insurance", "Banking and finance", "Trademarks", "Debt recovery",
+    "Civil litigation", "Criminal defence", "Appeals", "Employment law", "Family law",
+    "Wills and probate", "Mediation", "Arbitration"
+  ],
+  "award": [
+    "Employment Disputes Law Firm of the Year – Finance Monthly (FIRM TO CONFIRM year)",
+    "Employment Law Firm of the Year – Corporate INTL (FIRM TO CONFIRM year)",
+    "Immigration Law Firm of the Year – Global Law Experts (FIRM TO CONFIRM year)",
+    "Boutique Advisory Firm of the Year (FIRM TO CONFIRM awarding body and year)"
+  ],
+  "memberOf": { "@type": "Organization", "name": "Nextlaw Referral Network" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Legal services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Real estate & conveyancing", "url": "https://www.fchamberslaw.com/real-estate-law/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business law", "url": "https://www.fchamberslaw.com/business-law/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Immigration law", "url": "https://www.fchamberslaw.com/immigration-law/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Litigation", "url": "https://www.fchamberslaw.com/litigation/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Employment law", "url": "https://www.fchamberslaw.com/employment-law/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Family law", "url": "https://www.fchamberslaw.com/family-law/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wills & probate", "url": "https://www.fchamberslaw.com/wills-and-probate/" } }
+    ]
+  },
+  "sameAs": [
+    "https://www.facebook.com/Fchamberslawoffice",
+    "https://www.instagram.com/fchambersattorneys/",
+    "https://tc.linkedin.com/company/fchambers"
+  ]
+}

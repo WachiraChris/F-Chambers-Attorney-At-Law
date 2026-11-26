@@ -1,0 +1,687 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.fchamberslaw.com/faqs/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What areas of law does F Chambers handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "F Chambers is a Providenciales-based law firm that advises local and international clients on real estate and conveyancing, business and corporate law, immigration, litigation (civil and criminal), employment, family law, wills and probate, debt recovery, trademarks, banking and finance, captive insurance, and dispute resolution. F Corporate provides company formation and management services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you act for clients who are not in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Many of our clients live in the US, Canada, the UK, the Caribbean and elsewhere. We regularly handle property purchases, company matters, estates and disputes remotely using video calls, email, e-signature where permitted, and secure document exchange through our client portal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book a consultation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can book through our online intake form, by calling +1 649 339 6275, by WhatsApp on +1 649 331 6275, or by email. Please include a short summary of your matter, any deadlines, and your time zone so we can arrange the right attorney."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my communication with the firm confidential?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Communications with your attorney for the purpose of legal advice are confidential and protected by legal professional privilege, subject to limited legal exceptions. Information you give our online assistant is passed only to the firm. It does not create a lawyer–client relationship until we confirm we can act for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information should I prepare before my first call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Helpful information includes your contact details and time zone, a short description of the issue or transaction, key dates (closing dates, court dates, permit expiry dates), relevant documents (contracts, letters, court papers, permits), and the names of other parties involved so we can run a conflict check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I formally instruct F Chambers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After a conflict check, we issue a retainer or engagement letter that confirms the scope of work and the fee arrangement. We also request identification documents. Once you have signed and provided the documents (and any deposit on account), we begin work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What ID documents will you need from me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a regulated law firm we must carry out \"know your client\" checks. Individuals usually provide a certified passport copy, proof of address, and source-of-funds information. Companies and trusts also provide incorporation documents, registers of directors and shareholders, and beneficial-ownership details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do you need to run a conflict check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before we can advise you, we must confirm we do not already act for another party in your matter. Please give us the full names of the other people or companies involved. Until the check is complete, please do not send detailed confidential information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the information on your website or from your chat assistant legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our website and online assistant give general information only. Legal advice depends on the facts of your matter and is given only by an F Chambers attorney after you have formally instructed us."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you a member of any international networks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. F Chambers is a member of the Nextlaw (Dentons) global referral network, which helps us coordinate with trusted lawyers in other countries on cross-border matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you charge for legal services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depending on the matter, we charge a fixed fee, stage-based fees, or hourly rates. We explain the options and what is included before work begins, and confirm them in your engagement letter. Many property, company and immigration matters can be quoted as fixed or staged fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work on a \"no win, no fee\" or contingency basis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Contingency fee arrangements are not permitted in the Turks and Caicos Islands, so we cannot take a percentage of your recovery. We will explain the fee options that are available and give an estimate where possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there other costs besides legal fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Third-party costs (\"disbursements\") may include Land Registry search and registration fees, stamp duty and other government charges, court filing fees, immigration and work-permit government fees, notary and courier costs, valuation and survey fees, and bank charges. We list expected disbursements in advance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you give me an estimate of the total cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in most transactional matters we can give a realistic estimate once we understand the scope, complexity and deadlines. Open-ended litigation is harder to estimate, but we give staged estimates and update you if the scope changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which country's laws apply in the Turks and Caicos Islands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Turks and Caicos Islands are a British Overseas Territory. The legal system is based on English common law, supplemented by local legislation (Ordinances) passed by the TCI House of Assembly. The UK remains responsible for defence, external affairs and internal security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What courts are there in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cases start in the Magistrate's Court (smaller civil claims and less serious criminal matters) or the Supreme Court (serious crime and larger civil, commercial, family and probate matters). Appeals go to the Court of Appeal, and in some cases a final appeal lies to the Judicial Committee of the Privy Council in London."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can legal disputes be resolved locally, or must they go to the UK courts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost all TCI legal disputes are heard and resolved locally by the TCI courts. Only a small number of cases reach the Privy Council in London as a final appeal. Many disputes are also settled through negotiation, mediation at the TCI Mediation Centre, or arbitration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Turks and Caicos have income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Turks and Caicos Islands have no personal income tax, capital gains tax, corporate tax, inheritance tax or wealth tax. However, there are indirect taxes and charges, including stamp duty on property transfers, customs import duties, accommodation tax on short-term rentals, business licence fees, and National Insurance and National Health Insurance Plan (NHIP) payroll contributions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What currency is used in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The US dollar is the official currency of the Turks and Caicos Islands. Property prices, legal fees and government fees are quoted in US dollars."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can foreigners buy property in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Non-Turks and Caicos Islanders can generally buy freehold private land, homes, condominiums and villas in their own name, through a company, or in some cases through a trust. Crown (government) land is different: residential Crown land is reserved for Turks and Caicos Islanders, and non-Islanders can only lease Crown land with government approval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a lawyer to buy property in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not legally required, but it is strongly recommended. A TCI attorney checks title at the Land Registry, identifies mortgages, easements and restrictions, reviews and negotiates the sale agreement, protects your deposit, coordinates closing and funds, pays stamp duty, and registers the transfer in your name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the total closing costs for a buyer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A buyer should typically budget for stamp duty (up to 10% on Providenciales), legal fees, Land Registry search and registration fees, survey or valuation fees if needed, and any lender costs. We give you a written estimate once we have seen the sale agreement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is due diligence in a property purchase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Due diligence is the legal investigation of the property before you commit. We review the Land Registry title, mortgages, charges, cautions, easements and restrictive covenants, boundaries and access, planning and building approvals, condominium documents, and any leases, rental or management agreements affecting the property."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make sure I get good title?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We search the Land Registry, review the title history and any encumbrances, and make sure that the closing documents properly transfer the seller's interest to you. We then register the transfer so that you are recorded as the registered owner. Turks and Caicos uses a government land registration system under the Registered Land Ordinance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the deposit handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deposits are usually held by a stakeholder, often the seller's attorney or an escrow agent, under the terms of the sale agreement. We check the deposit clause carefully so that the deposit is protected and the conditions for its release or refund are clear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens at closing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At closing the parties sign the final transfer documents, the purchase funds are confirmed and released, stamp duty is paid, and the transfer (and any mortgage) is lodged for registration at the Land Registry. We coordinate with the seller's attorney, agents and your lender."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to travel to Turks and Caicos to buy property or sign documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not. Many documents can be signed overseas in front of a notary or other authorised witness and couriered to us, subject to the requirements of the transaction. We will tell you exactly how each document must be signed and witnessed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I buy property through a company or trust?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often yes. The best structure depends on your goals, such as privacy, estate planning, financing, liability and exit strategy. Transfers of shares in land-owning companies can also attract duty. We advise on the structure together with your tax advisers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does buying property give me the right to live or work in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Owning property does not by itself give you the right to live or work in the Turks and Caicos Islands. You need the appropriate immigration permission, such as a residence permit, a work permit, or the new long-term residence permit under the Immigration Act 2026. We can advise on both at the same time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is buying a condominium or resort unit different from buying a house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You also need to review the condominium declaration and by-laws, service charges and reserve funds, any rental or management programme, rules on short-term rentals, pets and alterations, and the developer's completion timeline, warranties and snagging (defects) process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you review a rental pool or management agreement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We review the fees, revenue split, owner-use rights, repair and insurance obligations, termination rights and dispute provisions so you understand what you are signing before you commit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you act for me if I'm selling my property?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We prepare the contract package, answer the buyer's due diligence questions, obtain the mortgage payoff figures and discharge, deal with closing, and make sure the sale proceeds are paid out correctly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a mortgage in Turks and Caicos as a non-resident?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, some local and international banks lend to non-resident buyers, usually with a larger deposit and stricter checks. We act for borrowers and lenders, review loan and security documents, and register the charge at the Land Registry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What documents are involved in a mortgage transaction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typically: a loan offer or facility letter, the registered charge (mortgage) over the property, any personal or corporate guarantees, corporate authorisations if a company is borrowing, insurance, and the lender's closing conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a problem is found during due diligence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We explain the issue and the legal and practical risk, then recommend options. These include asking the seller for more information, negotiating a price reduction or protections, requiring the issue to be fixed before closing, restructuring the deal, or withdrawing where the contract allows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I have a boundary, easement or neighbour dispute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We review the Land Registry plans and title, obtain a survey if needed, and try to resolve the issue by negotiation or mediation. If that fails, we can bring or defend proceedings in the TCI courts or before the Land Registrar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you prepare and review leases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We act for landlords and tenants on residential and commercial leases, including rent and rent reviews, repairs, renewal options, break clauses, deposits and enforcement, including possession and arrears claims."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a work permit to work in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Anyone who is not a Turks and Caicos Islander, or does not hold a status that gives the right to work, needs a valid work permit before starting work, including unpaid or remote-from-the-office roles performed in TCI. Working without a permit is an offence for both worker and employer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a work permit to work in a business I own?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Owning a TCI business, even as sole shareholder, does not give you the right to work in it. To take an active role in management, operations or sales, you must hold a work permit or other immigration status that allows you to work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my spouse and children come with me on my work permit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally yes. A spouse and dependent children can usually be endorsed as dependants on a work permit, which lets them live in TCI but does not give the spouse the right to work. A dependant who wants to work needs their own work permit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change employers on a work permit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A work permit is tied to a specific employer and job. To change employers you generally need a new permit for the new employer, which usually means a new labour clearance and application. Do not start the new job until it is approved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I do if my work permit is refused or revoked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You may be able to ask for reconsideration or appeal, but there are strict deadlines. Contact us immediately with the refusal letter so we can review the reasons and your options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Islander status, PRC and BOTC citizenship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BOTC (British Overseas Territories Citizenship) is a nationality and allows a BOTC passport; it may be obtained by naturalisation after qualifying residence. Turks and Caicos Islander status is a local immigration status that gives full rights in TCI. A PRC (or the new long-term permit) is a residence permission. They have different requirements, and holding one does not automatically give the others."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I have overstayed or my permit expired. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Get legal advice as soon as possible, before contacting immigration or leaving the island. Overstaying can lead to fines, removal and future refusals, but there may be options to regularise your status depending on your circumstances."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you help my company bring in foreign staff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We advise employers on labour clearance, work permit strategy, compliance with the Immigration and Employment Ordinances, dependants, renewals and the new 2026 time limits, so your workforce planning is lawful and predictable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to start a business in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incorporating a TCI company can take a few days once due-diligence documents are complete. Getting fully operational, including the business licence, any regulatory licences and work permits, typically takes two to four weeks in simple cases and longer for regulated industries or foreign-owned businesses needing approvals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a local registered agent or office?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. TCI companies must maintain a registered office in the Islands and, for many companies, a licensed registered agent. F Corporate provides registered office, registered agent, company secretarial and annual compliance services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What ongoing compliance does a TCI company have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical obligations include annual fees and returns to the Companies Registry, keeping registers of directors, members and beneficial owners up to date, keeping accounting records, anti-money-laundering compliance where applicable, and renewing the business licence each year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a lawyer to start a business in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not legally required, but it is strongly recommended, especially for foreign investors. A TCI attorney helps you choose the right structure, prepare constitutional documents and shareholder agreements, obtain licences and approvals, and avoid immigration and compliance mistakes that can delay or stop your business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you draft or review commercial contracts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We draft, review and negotiate contracts governed by TCI law, including vendor, supply, service, construction, consultancy, distribution, franchise, joint venture and shareholder agreements, with attention to TCI enforcement and cross-border issues."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should be in a shareholder or partnership agreement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Key terms include ownership and capital contributions, management and voting, reserved matters, dividend policy, share-transfer restrictions (pre-emption, drag and tag rights), deadlock resolution, exit and valuation, non-compete and confidentiality, and dispute resolution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you help with banking, finance and regulatory compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We act for banks, trust companies and other licensed businesses, and their customers, on loan and security documents, Financial Services Commission (FSC) licensing and compliance, anti-money-laundering obligations and regulatory investigations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is captive insurance and why is Turks and Caicos used for it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A captive is an insurance company owned by the business it insures. TCI is a well-established captive domicile, particularly for producer-owned reinsurance companies (PORCs) linked to US auto and credit insurance. We assist with formation, FSC licensing, management and ongoing compliance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I was fired. Was it unfair dismissal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dismissal may be unfair if there was no valid reason (such as misconduct, capability or redundancy), if a fair procedure was not followed, or if you were dismissed for exercising your legal rights. Strict time limits apply to Labour Tribunal claims, so get advice quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my employer cancel my work permit if I complain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Work-permit holders have the same core employment protections as other employees. Dismissing someone for asserting legal rights may be unfair. If your job ends, your work permit is affected, so get advice on both your employment claim and your immigration position."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I'm an employer. How do I dismiss an employee lawfully?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Identify a valid reason, follow a fair process (investigation, written notice of allegations, a hearing and a chance to respond, a written decision), give correct notice or pay in lieu, and pay any severance due. Getting advice beforehand significantly reduces Tribunal risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you prepare employment contracts and staff handbooks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We prepare TCI-compliant employment contracts, consultancy agreements, policies, disciplinary and grievance procedures, and settlement (compromise) agreements, and advise on redundancy programmes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a divorce take in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An undefended divorce usually takes several months. A defended divorce, or one with disputed property or children issues, can take considerably longer. Reaching agreement through negotiation or mediation is usually faster and cheaper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is property divided on divorce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The court has wide powers to make financial orders, including lump sums, property transfers and maintenance. It considers factors such as each spouse's income and resources, needs, contributions, the length of the marriage and the welfare of children. Pre- and post-nuptial agreements can be relevant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is child custody decided?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The child's welfare is the court's paramount consideration. The court can make orders about where a child lives, contact with each parent, and specific issues such as schooling or travel. Parents are encouraged to agree arrangements where possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get child maintenance or spousal support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A parent can apply for child maintenance, and a spouse can apply for maintenance in divorce or separation proceedings. Maintenance orders can also be enforced and varied if circumstances change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I do if I am experiencing domestic violence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you are in immediate danger, call the police on 911. The courts can grant protection and occupation orders to keep an abuser away from you and your home. Contact us for urgent, confidential help."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you prepare prenuptial agreements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We prepare and review pre- and post-nuptial agreements for couples marrying or living in TCI, including international couples and destination weddings, and advise on how a TCI court is likely to treat them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Turks and Caicos will if I already have a will at home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is strongly recommended if you own property or assets in TCI. A separate TCI will, drafted to work alongside your home-country will, can make the estate in TCI much faster and cheaper to administer and avoids conflicts between documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if someone dies without a will in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Their TCI estate passes under the intestacy rules to relatives in a fixed order, usually the spouse and children first. Someone must apply to the Supreme Court for letters of administration before the assets can be dealt with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is probate and how long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Probate is the court order confirming the executor's authority to collect the assets, pay debts and distribute the estate. In TCI an application is made to the Supreme Court. Simple estates may take a few months; complex or contested estates take longer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you act as executor or administer an estate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We act for executors and administrators to collect assets, settle debts, transfer TCI real estate, deal with banks and the Land Registry, and distribute the estate. Where appropriate, F Chambers attorneys can also be appointed as executors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a will be challenged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A will may be challenged on grounds such as lack of capacity, undue influence, fraud or invalid signing, and some family members may claim reasonable provision. These disputes are time-sensitive, so seek advice early."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I sue someone in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually you send a formal letter of demand first. If unresolved, a claim is filed in the Magistrate's Court (smaller claims) or the Supreme Court (larger or complex claims), followed by a defence, disclosure of documents, witness statements and a trial. Many cases settle or go to mediation before trial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I've been served with court papers. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do not ignore them. There are short deadlines to file an acknowledgement or defence. If you miss them, judgment can be entered against you. Send us the papers immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a court case take in Turks and Caicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple claims may resolve within months, while contested Supreme Court cases commonly take one to several years, depending on complexity, court scheduling and appeals. We focus on early settlement where it serves your interests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I recover my legal costs if I win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally the losing party is ordered to pay a portion of the winning party's legal costs, but not always all of them. Costs are at the court's discretion. You may also be liable for the other side's costs if you lose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer mediation or arbitration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We represent clients in mediation, including at the TCI Mediation Centre, and in arbitration, and our managing partner serves as a neutral. Alternative dispute resolution is often faster, cheaper and more private than court."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you collect a debt owed to my business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We act for banks and businesses to recover unpaid debts: letters of demand, court claims, judgments, and enforcement including charging orders, seizure and sale. We also provide bailiff services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you handle appeals to the Court of Appeal and Privy Council?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. F Chambers regularly appears in the TCI Court of Appeal in civil and criminal appeals, and has been involved in appeals to the Judicial Committee of the Privy Council."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I (or a family member) have been arrested in Turks and Caicos. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stay calm, do not resist, and politely say you wish to speak with a lawyer before answering questions. You have the right to remain silent and the right to legal advice. Call F Chambers on +1 649 339 6275 as soon as possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a tourist charged in Turks and Caicos leave the country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not while the case is ongoing. A court can require you to surrender your passport as a bail condition. A lawyer can sometimes apply to vary conditions or expedite the case. Contact us immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a criminal conviction appealed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Convictions and sentences can be appealed to the Court of Appeal within strict time limits, and in some cases to the Privy Council. F Chambers has a strong record in criminal appeals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I was injured in an accident in Turks and Caicos. Can I claim compensation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Possibly. If your injury was caused by someone else's negligence, for example in a road accident, a slip and fall at a hotel or villa, or a workplace accident, you may claim damages for injuries, lost earnings and expenses. Strict time limits apply, so seek advice promptly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I was injured on vacation and have gone home. Can I still claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often yes. Claims against TCI hotels, operators or drivers are generally brought in the TCI courts, and we can act for you remotely. Keep medical records, photos, receipts and any incident report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you handle my matter if I'm in a different time zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We regularly coordinate across time zones and schedule calls at times that suit you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How will you keep me updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We agree on how often you will hear from us at the start, and send clear written updates at key milestones. You can also view documents and updates securely through the F Chambers client portal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the client portal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Existing clients can register or log in at fchamberslaw.com/portal to share documents securely and receive updates. If you have trouble accessing it, call or email our front office."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you do pro bono work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "F Chambers is committed to access to justice and supports the TCI Bar's pro bono initiatives, including free legal advice clinics. We cannot guarantee pro bono assistance for individual matters, but you can ask us about available options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you hiring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We regularly look for attorneys and support staff. See the Vacancies page on our website for current openings and how to apply."
+      }
+    }
+  ]
+}

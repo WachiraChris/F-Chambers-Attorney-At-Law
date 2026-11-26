@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.fchamberslaw.com/about/mark-anthony-fulford/#person",
+  "name": "Mark Anthony Fulford",
+  "jobTitle": "Managing Partner",
+  "worksFor": { "@id": "https://www.fchamberslaw.com/#firm" },
+  "url": "https://www.fchamberslaw.com/about/mark-anthony-fulford/",
+  "image": "FIRM_TO_CONFIRM: headshot URL",
+  "description": "Managing Partner of F Chambers Attorneys at Law, Providenciales, Turks and Caicos Islands.",
+  "knowsAbout": ["Litigation", "Criminal defence", "Employment law", "Immigration law", "Investment"],
+  "memberOf": [{ "@type": "Organization", "name": "Turks and Caicos Islands Bar Association" }],
+  "alumniOf": "FIRM_TO_CONFIRM",
+  "sameAs": ["FIRM_TO_CONFIRM: LinkedIn profile URL"]
+}
