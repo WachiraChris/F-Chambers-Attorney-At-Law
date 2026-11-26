@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, REVIEW_MODE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>[];
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+const props = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1a34" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {...props} noindex={props.noindex || REVIEW_MODE} />
+    {SITE.gtmId && !REVIEW_MODE && (
+      <script is:inline define:vars={{ id: SITE.gtmId }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',id);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {REVIEW_MODE && (
+      <div class="review-banner" role="note">
+        <strong>Review build</strong>: draft content and answers marked <span class="review-flag">Verify</span> are visible only here and are hidden from the public site until a partner approves them.
+      </div>
+    )}
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <a class="wa-float" href={SITE.whatsapp.link} rel="noopener" target="_blank" aria-label="Message F Chambers on WhatsApp" data-track="whatsapp_click">
+      <Icon name="whatsapp" size={28} />
+      <span>WhatsApp us</span>
+    </a>
+
+    {SITE.clioChatScriptSrc && <script is:inline async src={SITE.clioChatScriptSrc}></script>}
+
+    <script is:inline>
+      // Lightweight conversion tracking: pushes clicks on phone / WhatsApp / booking links to GTM's dataLayer.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var ev = a.dataset.track || (h.indexOf('tel:') === 0 ? 'phone_click' : h.indexOf('wa.me') > -1 ? 'whatsapp_click' : h.indexOf('cliogrow.com') > -1 ? 'book_consultation' : h.indexOf('mailto:') === 0 ? 'email_click' : null);
+        if (ev) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: ev, link_url: h, page_path: location.pathname }); }
+      });
+    </script>
+    <style>
+      .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: var(--whatsapp); color: #fff; text-decoration: none; padding: 12px 18px 12px 14px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.22); font-weight: 600; font-size: 0.95rem; }
+      .wa-float:hover { color: #fff; background: #178a45; }
+      @media (max-width: 600px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+    </style>
+  </body>
+</html>

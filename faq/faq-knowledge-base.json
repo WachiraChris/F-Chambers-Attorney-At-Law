@@ -4,7 +4,7 @@
   "disclaimer": "General information only, not legal advice.",
   "entries": [
     {
-      "id": "q001",
+      "id": "what-areas-of-law-does-f-chambers-handle",
       "section": "About the firm and getting started",
       "question": "What areas of law does F Chambers handle?",
       "on_current_site": true,
@@ -16,7 +16,7 @@
       "urgent": false
     },
     {
-      "id": "q002",
+      "id": "do-you-act-for-clients-who-are-not-in-turks-and-caicos",
       "section": "About the firm and getting started",
       "question": "Do you act for clients who are not in Turks and Caicos?",
       "on_current_site": true,
@@ -28,7 +28,7 @@
       "urgent": false
     },
     {
-      "id": "q003",
+      "id": "do-you-offer-an-initial-consultation-is-it-free",
       "section": "About the firm and getting started",
       "question": "Do you offer an initial consultation? Is it free?",
       "on_current_site": true,
@@ -40,7 +40,7 @@
       "urgent": false
     },
     {
-      "id": "q004",
+      "id": "how-do-i-book-a-consultation",
       "section": "About the firm and getting started",
       "question": "How do I book a consultation?",
       "on_current_site": true,
@@ -52,7 +52,7 @@
       "urgent": false
     },
     {
-      "id": "q005",
+      "id": "where-is-your-office-and-what-are-your-hours",
       "section": "About the firm and getting started",
       "question": "Where is your office and what are your hours?",
       "on_current_site": false,
@@ -64,7 +64,7 @@
       "urgent": false
     },
     {
-      "id": "q006",
+      "id": "is-my-communication-with-the-firm-confidential",
       "section": "About the firm and getting started",
       "question": "Is my communication with the firm confidential?",
       "on_current_site": true,
@@ -76,7 +76,7 @@
       "urgent": false
     },
     {
-      "id": "q007",
+      "id": "what-information-should-i-prepare-before-my-first-call",
       "section": "About the firm and getting started",
       "question": "What information should I prepare before my first call?",
       "on_current_site": true,
@@ -88,7 +88,7 @@
       "urgent": false
     },
     {
-      "id": "q008",
+      "id": "how-do-i-formally-instruct-f-chambers",
       "section": "About the firm and getting started",
       "question": "How do I formally instruct F Chambers?",
       "on_current_site": true,
@@ -100,7 +100,7 @@
       "urgent": false
     },
     {
-      "id": "q009",
+      "id": "what-id-documents-will-you-need-from-me",
       "section": "About the firm and getting started",
       "question": "What ID documents will you need from me?",
       "on_current_site": true,
@@ -112,7 +112,7 @@
       "urgent": false
     },
     {
-      "id": "q010",
+      "id": "why-do-you-need-to-run-a-conflict-check",
       "section": "About the firm and getting started",
       "question": "Why do you need to run a conflict check?",
       "on_current_site": false,
@@ -124,7 +124,7 @@
       "urgent": false
     },
     {
-      "id": "q011",
+      "id": "can-i-speak-to-a-lawyer-today-what-if-it-is-urgent",
       "section": "About the firm and getting started",
       "question": "Can I speak to a lawyer today? What if it is urgent?",
       "on_current_site": false,
@@ -136,7 +136,7 @@
       "urgent": true
     },
     {
-      "id": "q012",
+      "id": "which-languages-do-you-speak",
       "section": "About the firm and getting started",
       "question": "Which languages do you speak?",
       "on_current_site": false,
@@ -148,7 +148,7 @@
       "urgent": false
     },
     {
-      "id": "q013",
+      "id": "is-the-information-on-your-website-or-from-your-chat-assistant-legal-a",
       "section": "About the firm and getting started",
       "question": "Is the information on your website or from your chat assistant legal advice?",
       "on_current_site": false,
@@ -160,7 +160,7 @@
       "urgent": false
     },
     {
-      "id": "q014",
+      "id": "are-you-a-member-of-any-international-networks",
       "section": "About the firm and getting started",
       "question": "Are you a member of any international networks?",
       "on_current_site": false,
@@ -172,7 +172,7 @@
       "urgent": false
     },
     {
-      "id": "q015",
+      "id": "has-the-firm-won-awards",
       "section": "About the firm and getting started",
       "question": "Has the firm won awards?",
       "on_current_site": false,
@@ -184,7 +184,7 @@
       "urgent": false
     },
     {
-      "id": "q016",
+      "id": "how-do-you-charge-for-legal-services",
       "section": "Fees and billing",
       "question": "How do you charge for legal services?",
       "on_current_site": true,
@@ -196,7 +196,7 @@
       "urgent": false
     },
     {
-      "id": "q017",
+      "id": "do-you-work-on-a-no-win-no-fee-or-contingency-basis",
       "section": "Fees and billing",
       "question": "Do you work on a \"no win, no fee\" or contingency basis?",
       "on_current_site": false,
@@ -208,7 +208,7 @@
       "urgent": false
     },
     {
-      "id": "q018",
+      "id": "are-there-other-costs-besides-legal-fees",
       "section": "Fees and billing",
       "question": "Are there other costs besides legal fees?",
       "on_current_site": true,
@@ -220,7 +220,7 @@
       "urgent": false
     },
     {
-      "id": "q019",
+      "id": "can-you-give-me-an-estimate-of-the-total-cost",
       "section": "Fees and billing",
       "question": "Can you give me an estimate of the total cost?",
       "on_current_site": true,
@@ -232,7 +232,7 @@
       "urgent": false
     },
     {
-      "id": "q020",
+      "id": "how-can-i-pay",
       "section": "Fees and billing",
       "question": "How can I pay?",
       "on_current_site": false,
@@ -244,7 +244,7 @@
       "urgent": false
     },
     {
-      "id": "q021",
+      "id": "is-legal-aid-available",
       "section": "Fees and billing",
       "question": "Is legal aid available?",
       "on_current_site": false,
@@ -256,7 +256,7 @@
       "urgent": false
     },
     {
-      "id": "q022",
+      "id": "which-country-s-laws-apply-in-the-turks-and-caicos-islands",
       "section": "Turks and Caicos legal system (general)",
       "question": "Which country's laws apply in the Turks and Caicos Islands?",
       "on_current_site": false,
@@ -268,7 +268,7 @@
       "urgent": false
     },
     {
-      "id": "q023",
+      "id": "what-courts-are-there-in-turks-and-caicos",
       "section": "Turks and Caicos legal system (general)",
       "question": "What courts are there in Turks and Caicos?",
       "on_current_site": false,
@@ -280,7 +280,7 @@
       "urgent": false
     },
     {
-      "id": "q024",
+      "id": "can-legal-disputes-be-resolved-locally-or-must-they-go-to-the-uk-court",
       "section": "Turks and Caicos legal system (general)",
       "question": "Can legal disputes be resolved locally, or must they go to the UK courts?",
       "on_current_site": false,
@@ -292,7 +292,7 @@
       "urgent": false
     },
     {
-      "id": "q025",
+      "id": "are-trials-in-turks-and-caicos-heard-by-a-jury",
       "section": "Turks and Caicos legal system (general)",
       "question": "Are trials in Turks and Caicos heard by a jury?",
       "on_current_site": false,
@@ -304,7 +304,7 @@
       "urgent": false
     },
     {
-      "id": "q026",
+      "id": "does-turks-and-caicos-have-income-tax",
       "section": "Turks and Caicos legal system (general)",
       "question": "Does Turks and Caicos have income tax?",
       "on_current_site": false,
@@ -316,7 +316,7 @@
       "urgent": false
     },
     {
-      "id": "q027",
+      "id": "is-there-an-annual-property-tax-in-turks-and-caicos",
       "section": "Turks and Caicos legal system (general)",
       "question": "Is there an annual property tax in Turks and Caicos?",
       "on_current_site": false,
@@ -328,7 +328,7 @@
       "urgent": false
     },
     {
-      "id": "q028",
+      "id": "what-currency-is-used-in-turks-and-caicos",
       "section": "Turks and Caicos legal system (general)",
       "question": "What currency is used in Turks and Caicos?",
       "on_current_site": false,
@@ -340,7 +340,7 @@
       "urgent": false
     },
     {
-      "id": "q029",
+      "id": "can-foreigners-buy-property-in-turks-and-caicos",
       "section": "Buying, selling and owning real estate",
       "question": "Can foreigners buy property in Turks and Caicos?",
       "on_current_site": false,
@@ -352,7 +352,7 @@
       "urgent": false
     },
     {
-      "id": "q030",
+      "id": "do-i-need-a-lawyer-to-buy-property-in-turks-and-caicos",
       "section": "Buying, selling and owning real estate",
       "question": "Do I need a lawyer to buy property in Turks and Caicos?",
       "on_current_site": true,
@@ -364,7 +364,7 @@
       "urgent": false
     },
     {
-      "id": "q031",
+      "id": "how-much-is-stamp-duty-in-turks-and-caicos",
       "section": "Buying, selling and owning real estate",
       "question": "How much is stamp duty in Turks and Caicos?",
       "on_current_site": false,
@@ -376,7 +376,7 @@
       "urgent": false
     },
     {
-      "id": "q032",
+      "id": "who-pays-the-real-estate-agent-s-commission",
       "section": "Buying, selling and owning real estate",
       "question": "Who pays the real estate agent's commission?",
       "on_current_site": false,
@@ -388,7 +388,7 @@
       "urgent": false
     },
     {
-      "id": "q033",
+      "id": "what-are-the-total-closing-costs-for-a-buyer",
       "section": "Buying, selling and owning real estate",
       "question": "What are the total closing costs for a buyer?",
       "on_current_site": false,
@@ -400,7 +400,7 @@
       "urgent": false
     },
     {
-      "id": "q034",
+      "id": "what-is-due-diligence-in-a-property-purchase",
       "section": "Buying, selling and owning real estate",
       "question": "What is due diligence in a property purchase?",
       "on_current_site": true,
@@ -412,7 +412,7 @@
       "urgent": false
     },
     {
-      "id": "q035",
+      "id": "how-do-i-make-sure-i-get-good-title",
       "section": "Buying, selling and owning real estate",
       "question": "How do I make sure I get good title?",
       "on_current_site": true,
@@ -424,7 +424,7 @@
       "urgent": false
     },
     {
-      "id": "q036",
+      "id": "how-is-the-deposit-handled",
       "section": "Buying, selling and owning real estate",
       "question": "How is the deposit handled?",
       "on_current_site": true,
@@ -436,7 +436,7 @@
       "urgent": false
     },
     {
-      "id": "q037",
+      "id": "what-happens-at-closing",
       "section": "Buying, selling and owning real estate",
       "question": "What happens at closing?",
       "on_current_site": true,
@@ -448,7 +448,7 @@
       "urgent": false
     },
     {
-      "id": "q038",
+      "id": "do-i-need-to-travel-to-turks-and-caicos-to-buy-property-or-sign-docume",
       "section": "Buying, selling and owning real estate",
       "question": "Do I need to travel to Turks and Caicos to buy property or sign documents?",
       "on_current_site": true,
@@ -460,7 +460,7 @@
       "urgent": false
     },
     {
-      "id": "q039",
+      "id": "can-i-buy-property-through-a-company-or-trust",
       "section": "Buying, selling and owning real estate",
       "question": "Can I buy property through a company or trust?",
       "on_current_site": true,
@@ -472,7 +472,7 @@
       "urgent": false
     },
     {
-      "id": "q040",
+      "id": "what-is-crown-land-and-can-i-buy-it",
       "section": "Buying, selling and owning real estate",
       "question": "What is Crown land and can I buy it?",
       "on_current_site": false,
@@ -484,7 +484,7 @@
       "urgent": false
     },
     {
-      "id": "q041",
+      "id": "does-buying-property-give-me-the-right-to-live-or-work-in-turks-and-ca",
       "section": "Buying, selling and owning real estate",
       "question": "Does buying property give me the right to live or work in Turks and Caicos?",
       "on_current_site": false,
@@ -496,7 +496,7 @@
       "urgent": false
     },
     {
-      "id": "q042",
+      "id": "is-buying-a-condominium-or-resort-unit-different-from-buying-a-house",
       "section": "Buying, selling and owning real estate",
       "question": "Is buying a condominium or resort unit different from buying a house?",
       "on_current_site": true,
@@ -508,7 +508,7 @@
       "urgent": false
     },
     {
-      "id": "q043",
+      "id": "can-you-review-a-rental-pool-or-management-agreement",
       "section": "Buying, selling and owning real estate",
       "question": "Can you review a rental pool or management agreement?",
       "on_current_site": true,
@@ -520,7 +520,7 @@
       "urgent": false
     },
     {
-      "id": "q044",
+      "id": "can-i-rent-my-villa-or-condo-on-airbnb-or-vrbo",
       "section": "Buying, selling and owning real estate",
       "question": "Can I rent my villa or condo on Airbnb or VRBO?",
       "on_current_site": false,
@@ -532,7 +532,7 @@
       "urgent": false
     },
     {
-      "id": "q045",
+      "id": "can-you-act-for-me-if-i-m-selling-my-property",
       "section": "Buying, selling and owning real estate",
       "question": "Can you act for me if I'm selling my property?",
       "on_current_site": true,
@@ -544,7 +544,7 @@
       "urgent": false
     },
     {
-      "id": "q046",
+      "id": "can-i-get-a-mortgage-in-turks-and-caicos-as-a-non-resident",
       "section": "Buying, selling and owning real estate",
       "question": "Can I get a mortgage in Turks and Caicos as a non-resident?",
       "on_current_site": false,
@@ -556,7 +556,7 @@
       "urgent": false
     },
     {
-      "id": "q047",
+      "id": "what-documents-are-involved-in-a-mortgage-transaction",
       "section": "Buying, selling and owning real estate",
       "question": "What documents are involved in a mortgage transaction?",
       "on_current_site": true,
@@ -568,7 +568,7 @@
       "urgent": false
     },
     {
-      "id": "q048",
+      "id": "what-happens-if-a-problem-is-found-during-due-diligence",
       "section": "Buying, selling and owning real estate",
       "question": "What happens if a problem is found during due diligence?",
       "on_current_site": true,
@@ -580,7 +580,7 @@
       "urgent": false
     },
     {
-      "id": "q049",
+      "id": "what-if-i-have-a-boundary-easement-or-neighbour-dispute",
       "section": "Buying, selling and owning real estate",
       "question": "What if I have a boundary, easement or neighbour dispute?",
       "on_current_site": false,
@@ -592,7 +592,7 @@
       "urgent": false
     },
     {
-      "id": "q050",
+      "id": "do-you-prepare-and-review-leases",
       "section": "Buying, selling and owning real estate",
       "question": "Do you prepare and review leases?",
       "on_current_site": true,
@@ -604,7 +604,7 @@
       "urgent": false
     },
     {
-      "id": "q051",
+      "id": "what-does-the-new-immigration-act-2026-change",
       "section": "Immigration, work permits and residency",
       "question": "What does the new Immigration Act 2026 change?",
       "on_current_site": false,
@@ -616,7 +616,7 @@
       "urgent": false
     },
     {
-      "id": "q052",
+      "id": "do-i-need-a-work-permit-to-work-in-turks-and-caicos",
       "section": "Immigration, work permits and residency",
       "question": "Do I need a work permit to work in Turks and Caicos?",
       "on_current_site": false,
@@ -628,7 +628,7 @@
       "urgent": false
     },
     {
-      "id": "q053",
+      "id": "do-i-need-a-work-permit-to-work-in-a-business-i-own",
       "section": "Immigration, work permits and residency",
       "question": "Do I need a work permit to work in a business I own?",
       "on_current_site": false,
@@ -640,7 +640,7 @@
       "urgent": false
     },
     {
-      "id": "q054",
+      "id": "how-do-i-get-a-work-permit-in-turks-and-caicos",
       "section": "Immigration, work permits and residency",
       "question": "How do I get a work permit in Turks and Caicos?",
       "on_current_site": false,
@@ -652,7 +652,7 @@
       "urgent": false
     },
     {
-      "id": "q055",
+      "id": "how-long-does-a-work-permit-take",
       "section": "Immigration, work permits and residency",
       "question": "How long does a work permit take?",
       "on_current_site": false,
@@ -664,7 +664,7 @@
       "urgent": false
     },
     {
-      "id": "q056",
+      "id": "how-much-does-a-work-permit-cost",
       "section": "Immigration, work permits and residency",
       "question": "How much does a work permit cost?",
       "on_current_site": false,
@@ -676,7 +676,7 @@
       "urgent": false
     },
     {
-      "id": "q057",
+      "id": "can-my-spouse-and-children-come-with-me-on-my-work-permit",
       "section": "Immigration, work permits and residency",
       "question": "Can my spouse and children come with me on my work permit?",
       "on_current_site": false,
@@ -688,7 +688,7 @@
       "urgent": false
     },
     {
-      "id": "q058",
+      "id": "can-i-change-employers-on-a-work-permit",
       "section": "Immigration, work permits and residency",
       "question": "Can I change employers on a work permit?",
       "on_current_site": false,
@@ -700,7 +700,7 @@
       "urgent": false
     },
     {
-      "id": "q059",
+      "id": "what-can-i-do-if-my-work-permit-is-refused-or-revoked",
       "section": "Immigration, work permits and residency",
       "question": "What can I do if my work permit is refused or revoked?",
       "on_current_site": false,
@@ -712,7 +712,7 @@
       "urgent": true
     },
     {
-      "id": "q060",
+      "id": "how-long-can-i-stay-in-turks-and-caicos-as-a-visitor",
       "section": "Immigration, work permits and residency",
       "question": "How long can I stay in Turks and Caicos as a visitor?",
       "on_current_site": false,
@@ -724,7 +724,7 @@
       "urgent": false
     },
     {
-      "id": "q061",
+      "id": "can-i-live-in-turks-and-caicos-without-working",
       "section": "Immigration, work permits and residency",
       "question": "Can I live in Turks and Caicos without working?",
       "on_current_site": false,
@@ -736,7 +736,7 @@
       "urgent": false
     },
     {
-      "id": "q062",
+      "id": "how-can-i-get-permanent-residency-in-turks-and-caicos",
       "section": "Immigration, work permits and residency",
       "question": "How can I get permanent residency in Turks and Caicos?",
       "on_current_site": false,
@@ -748,7 +748,7 @@
       "urgent": false
     },
     {
-      "id": "q063",
+      "id": "what-is-the-25-year-long-term-residence-permit",
       "section": "Immigration, work permits and residency",
       "question": "What is the 25-year Long Term Residence Permit?",
       "on_current_site": false,
@@ -760,7 +760,7 @@
       "urgent": false
     },
     {
-      "id": "q064",
+      "id": "what-is-turks-and-caicos-islander-belonger-status",
       "section": "Immigration, work permits and residency",
       "question": "What is Turks and Caicos Islander (Belonger) status?",
       "on_current_site": false,
@@ -772,7 +772,7 @@
       "urgent": false
     },
     {
-      "id": "q065",
+      "id": "what-is-the-difference-between-islander-status-prc-and-botc-citizenshi",
       "section": "Immigration, work permits and residency",
       "question": "What is the difference between Islander status, PRC and BOTC citizenship?",
       "on_current_site": false,
@@ -784,7 +784,7 @@
       "urgent": false
     },
     {
-      "id": "q066",
+      "id": "i-have-overstayed-or-my-permit-expired-what-should-i-do",
       "section": "Immigration, work permits and residency",
       "question": "I have overstayed or my permit expired. What should I do?",
       "on_current_site": false,
@@ -796,7 +796,7 @@
       "urgent": true
     },
     {
-      "id": "q067",
+      "id": "can-you-help-my-company-bring-in-foreign-staff",
       "section": "Immigration, work permits and residency",
       "question": "Can you help my company bring in foreign staff?",
       "on_current_site": false,
@@ -808,7 +808,7 @@
       "urgent": false
     },
     {
-      "id": "q068",
+      "id": "how-long-does-it-take-to-start-a-business-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "How long does it take to start a business in Turks and Caicos?",
       "on_current_site": false,
@@ -820,7 +820,7 @@
       "urgent": false
     },
     {
-      "id": "q069",
+      "id": "what-types-of-company-can-i-form-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "What types of company can I form in Turks and Caicos?",
       "on_current_site": false,
@@ -832,7 +832,7 @@
       "urgent": false
     },
     {
-      "id": "q070",
+      "id": "do-foreigners-need-a-business-licence-to-operate-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "Do foreigners need a business licence to operate in Turks and Caicos?",
       "on_current_site": false,
@@ -844,7 +844,7 @@
       "urgent": false
     },
     {
-      "id": "q071",
+      "id": "do-i-need-a-local-registered-agent-or-office",
       "section": "Starting and running a business",
       "question": "Do I need a local registered agent or office?",
       "on_current_site": false,
@@ -856,7 +856,7 @@
       "urgent": false
     },
     {
-      "id": "q072",
+      "id": "what-ongoing-compliance-does-a-tci-company-have",
       "section": "Starting and running a business",
       "question": "What ongoing compliance does a TCI company have?",
       "on_current_site": false,
@@ -868,7 +868,7 @@
       "urgent": false
     },
     {
-      "id": "q073",
+      "id": "do-i-need-a-lawyer-to-start-a-business-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "Do I need a lawyer to start a business in Turks and Caicos?",
       "on_current_site": false,
@@ -880,7 +880,7 @@
       "urgent": false
     },
     {
-      "id": "q074",
+      "id": "can-you-draft-or-review-commercial-contracts",
       "section": "Starting and running a business",
       "question": "Can you draft or review commercial contracts?",
       "on_current_site": false,
@@ -892,7 +892,7 @@
       "urgent": false
     },
     {
-      "id": "q075",
+      "id": "what-should-be-in-a-shareholder-or-partnership-agreement",
       "section": "Starting and running a business",
       "question": "What should be in a shareholder or partnership agreement?",
       "on_current_site": false,
@@ -904,7 +904,7 @@
       "urgent": false
     },
     {
-      "id": "q076",
+      "id": "how-do-i-register-a-trademark-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "How do I register a trademark in Turks and Caicos?",
       "on_current_site": false,
@@ -916,7 +916,7 @@
       "urgent": false
     },
     {
-      "id": "q077",
+      "id": "can-i-protect-a-patent-in-turks-and-caicos",
       "section": "Starting and running a business",
       "question": "Can I protect a patent in Turks and Caicos?",
       "on_current_site": false,
@@ -928,7 +928,7 @@
       "urgent": false
     },
     {
-      "id": "q078",
+      "id": "do-you-help-with-banking-finance-and-regulatory-compliance",
       "section": "Starting and running a business",
       "question": "Do you help with banking, finance and regulatory compliance?",
       "on_current_site": false,
@@ -940,7 +940,7 @@
       "urgent": false
     },
     {
-      "id": "q079",
+      "id": "what-is-captive-insurance-and-why-is-turks-and-caicos-used-for-it",
       "section": "Starting and running a business",
       "question": "What is captive insurance and why is Turks and Caicos used for it?",
       "on_current_site": false,
@@ -952,7 +952,7 @@
       "urgent": false
     },
     {
-      "id": "q080",
+      "id": "which-law-governs-employment-in-turks-and-caicos",
       "section": "Employment law (employers and employees)",
       "question": "Which law governs employment in Turks and Caicos?",
       "on_current_site": false,
@@ -964,7 +964,7 @@
       "urgent": false
     },
     {
-      "id": "q081",
+      "id": "i-was-fired-was-it-unfair-dismissal",
       "section": "Employment law (employers and employees)",
       "question": "I was fired. Was it unfair dismissal?",
       "on_current_site": false,
@@ -976,7 +976,7 @@
       "urgent": false
     },
     {
-      "id": "q082",
+      "id": "am-i-entitled-to-severance-pay-in-turks-and-caicos",
       "section": "Employment law (employers and employees)",
       "question": "Am I entitled to severance pay in Turks and Caicos?",
       "on_current_site": false,
@@ -988,7 +988,7 @@
       "urgent": false
     },
     {
-      "id": "q083",
+      "id": "how-much-notice-must-my-employer-give-me",
       "section": "Employment law (employers and employees)",
       "question": "How much notice must my employer give me?",
       "on_current_site": false,
@@ -1000,7 +1000,7 @@
       "urgent": false
     },
     {
-      "id": "q084",
+      "id": "how-do-i-bring-a-claim-to-the-labour-tribunal",
       "section": "Employment law (employers and employees)",
       "question": "How do I bring a claim to the Labour Tribunal?",
       "on_current_site": false,
@@ -1012,7 +1012,7 @@
       "urgent": false
     },
     {
-      "id": "q085",
+      "id": "can-my-employer-cancel-my-work-permit-if-i-complain",
       "section": "Employment law (employers and employees)",
       "question": "Can my employer cancel my work permit if I complain?",
       "on_current_site": false,
@@ -1024,7 +1024,7 @@
       "urgent": false
     },
     {
-      "id": "q086",
+      "id": "i-m-an-employer-how-do-i-dismiss-an-employee-lawfully",
       "section": "Employment law (employers and employees)",
       "question": "I'm an employer. How do I dismiss an employee lawfully?",
       "on_current_site": false,
@@ -1036,7 +1036,7 @@
       "urgent": false
     },
     {
-      "id": "q087",
+      "id": "do-you-prepare-employment-contracts-and-staff-handbooks",
       "section": "Employment law (employers and employees)",
       "question": "Do you prepare employment contracts and staff handbooks?",
       "on_current_site": false,
@@ -1048,7 +1048,7 @@
       "urgent": false
     },
     {
-      "id": "q088",
+      "id": "how-do-i-get-a-divorce-in-turks-and-caicos",
       "section": "Family law",
       "question": "How do I get a divorce in Turks and Caicos?",
       "on_current_site": false,
@@ -1060,7 +1060,7 @@
       "urgent": false
     },
     {
-      "id": "q089",
+      "id": "can-i-get-divorced-in-turks-and-caicos-if-i-married-elsewhere",
       "section": "Family law",
       "question": "Can I get divorced in Turks and Caicos if I married elsewhere?",
       "on_current_site": false,
@@ -1072,7 +1072,7 @@
       "urgent": false
     },
     {
-      "id": "q090",
+      "id": "how-long-does-a-divorce-take-in-turks-and-caicos",
       "section": "Family law",
       "question": "How long does a divorce take in Turks and Caicos?",
       "on_current_site": false,
@@ -1084,7 +1084,7 @@
       "urgent": false
     },
     {
-      "id": "q091",
+      "id": "how-is-property-divided-on-divorce",
       "section": "Family law",
       "question": "How is property divided on divorce?",
       "on_current_site": false,
@@ -1096,7 +1096,7 @@
       "urgent": false
     },
     {
-      "id": "q092",
+      "id": "how-is-child-custody-decided",
       "section": "Family law",
       "question": "How is child custody decided?",
       "on_current_site": false,
@@ -1108,7 +1108,7 @@
       "urgent": false
     },
     {
-      "id": "q093",
+      "id": "can-i-get-child-maintenance-or-spousal-support",
       "section": "Family law",
       "question": "Can I get child maintenance or spousal support?",
       "on_current_site": false,
@@ -1120,7 +1120,7 @@
       "urgent": false
     },
     {
-      "id": "q094",
+      "id": "what-can-i-do-if-i-am-experiencing-domestic-violence",
       "section": "Family law",
       "question": "What can I do if I am experiencing domestic violence?",
       "on_current_site": false,
@@ -1132,7 +1132,7 @@
       "urgent": true
     },
     {
-      "id": "q095",
+      "id": "do-you-prepare-prenuptial-agreements",
       "section": "Family law",
       "question": "Do you prepare prenuptial agreements?",
       "on_current_site": false,
@@ -1144,7 +1144,7 @@
       "urgent": false
     },
     {
-      "id": "q096",
+      "id": "do-i-need-a-turks-and-caicos-will-if-i-already-have-a-will-at-home",
       "section": "Wills, probate and estates",
       "question": "Do I need a Turks and Caicos will if I already have a will at home?",
       "on_current_site": false,
@@ -1156,7 +1156,7 @@
       "urgent": false
     },
     {
-      "id": "q097",
+      "id": "what-makes-a-will-valid-in-turks-and-caicos",
       "section": "Wills, probate and estates",
       "question": "What makes a will valid in Turks and Caicos?",
       "on_current_site": false,
@@ -1168,7 +1168,7 @@
       "urgent": false
     },
     {
-      "id": "q098",
+      "id": "what-happens-if-someone-dies-without-a-will-in-turks-and-caicos",
       "section": "Wills, probate and estates",
       "question": "What happens if someone dies without a will in Turks and Caicos?",
       "on_current_site": false,
@@ -1180,7 +1180,7 @@
       "urgent": false
     },
     {
-      "id": "q099",
+      "id": "what-is-probate-and-how-long-does-it-take",
       "section": "Wills, probate and estates",
       "question": "What is probate and how long does it take?",
       "on_current_site": false,
@@ -1192,7 +1192,7 @@
       "urgent": false
     },
     {
-      "id": "q100",
+      "id": "a-relative-died-overseas-owning-property-in-turks-and-caicos-what-do-w",
       "section": "Wills, probate and estates",
       "question": "A relative died overseas owning property in Turks and Caicos. What do we do?",
       "on_current_site": false,
@@ -1204,7 +1204,7 @@
       "urgent": false
     },
     {
-      "id": "q101",
+      "id": "can-you-act-as-executor-or-administer-an-estate",
       "section": "Wills, probate and estates",
       "question": "Can you act as executor or administer an estate?",
       "on_current_site": false,
@@ -1216,7 +1216,7 @@
       "urgent": false
     },
     {
-      "id": "q102",
+      "id": "can-a-will-be-challenged",
       "section": "Wills, probate and estates",
       "question": "Can a will be challenged?",
       "on_current_site": false,
@@ -1228,7 +1228,7 @@
       "urgent": false
     },
     {
-      "id": "q103",
+      "id": "how-do-i-sue-someone-in-turks-and-caicos",
       "section": "Litigation and dispute resolution",
       "question": "How do I sue someone in Turks and Caicos?",
       "on_current_site": false,
@@ -1240,7 +1240,7 @@
       "urgent": false
     },
     {
-      "id": "q104",
+      "id": "is-there-a-time-limit-to-bring-a-claim",
       "section": "Litigation and dispute resolution",
       "question": "Is there a time limit to bring a claim?",
       "on_current_site": false,
@@ -1252,7 +1252,7 @@
       "urgent": false
     },
     {
-      "id": "q105",
+      "id": "i-ve-been-served-with-court-papers-what-should-i-do",
       "section": "Litigation and dispute resolution",
       "question": "I've been served with court papers. What should I do?",
       "on_current_site": false,
@@ -1264,7 +1264,7 @@
       "urgent": true
     },
     {
-      "id": "q106",
+      "id": "how-long-does-a-court-case-take-in-turks-and-caicos",
       "section": "Litigation and dispute resolution",
       "question": "How long does a court case take in Turks and Caicos?",
       "on_current_site": false,
@@ -1276,7 +1276,7 @@
       "urgent": false
     },
     {
-      "id": "q107",
+      "id": "can-i-recover-my-legal-costs-if-i-win",
       "section": "Litigation and dispute resolution",
       "question": "Can I recover my legal costs if I win?",
       "on_current_site": false,
@@ -1288,7 +1288,7 @@
       "urgent": false
     },
     {
-      "id": "q108",
+      "id": "do-you-offer-mediation-or-arbitration",
       "section": "Litigation and dispute resolution",
       "question": "Do you offer mediation or arbitration?",
       "on_current_site": false,
@@ -1300,7 +1300,7 @@
       "urgent": false
     },
     {
-      "id": "q109",
+      "id": "can-you-collect-a-debt-owed-to-my-business",
       "section": "Litigation and dispute resolution",
       "question": "Can you collect a debt owed to my business?",
       "on_current_site": false,
@@ -1312,7 +1312,7 @@
       "urgent": false
     },
     {
-      "id": "q110",
+      "id": "can-a-foreign-judgment-be-enforced-in-turks-and-caicos",
       "section": "Litigation and dispute resolution",
       "question": "Can a foreign judgment be enforced in Turks and Caicos?",
       "on_current_site": false,
@@ -1324,7 +1324,7 @@
       "urgent": false
     },
     {
-      "id": "q111",
+      "id": "do-you-handle-appeals-to-the-court-of-appeal-and-privy-council",
       "section": "Litigation and dispute resolution",
       "question": "Do you handle appeals to the Court of Appeal and Privy Council?",
       "on_current_site": false,
@@ -1336,7 +1336,7 @@
       "urgent": false
     },
     {
-      "id": "q112",
+      "id": "i-or-a-family-member-have-been-arrested-in-turks-and-caicos-what-shoul",
       "section": "Criminal defence",
       "question": "I (or a family member) have been arrested in Turks and Caicos. What should I do?",
       "on_current_site": false,
@@ -1348,7 +1348,7 @@
       "urgent": true
     },
     {
-      "id": "q113",
+      "id": "how-does-bail-work-in-turks-and-caicos",
       "section": "Criminal defence",
       "question": "How does bail work in Turks and Caicos?",
       "on_current_site": false,
@@ -1360,7 +1360,7 @@
       "urgent": false
     },
     {
-      "id": "q114",
+      "id": "can-a-tourist-charged-in-turks-and-caicos-leave-the-country",
       "section": "Criminal defence",
       "question": "Can a tourist charged in Turks and Caicos leave the country?",
       "on_current_site": false,
@@ -1372,7 +1372,7 @@
       "urgent": false
     },
     {
-      "id": "q115",
+      "id": "will-i-get-a-jury-trial",
       "section": "Criminal defence",
       "question": "Will I get a jury trial?",
       "on_current_site": false,
@@ -1384,7 +1384,7 @@
       "urgent": false
     },
     {
-      "id": "q116",
+      "id": "can-i-get-a-criminal-conviction-appealed",
       "section": "Criminal defence",
       "question": "Can I get a criminal conviction appealed?",
       "on_current_site": false,
@@ -1396,7 +1396,7 @@
       "urgent": false
     },
     {
-      "id": "q117",
+      "id": "do-you-handle-traffic-offences-and-minor-charges",
       "section": "Criminal defence",
       "question": "Do you handle traffic offences and minor charges?",
       "on_current_site": false,
@@ -1408,7 +1408,7 @@
       "urgent": false
     },
     {
-      "id": "q118",
+      "id": "i-was-injured-in-an-accident-in-turks-and-caicos-can-i-claim-compensat",
       "section": "Personal injury",
       "question": "I was injured in an accident in Turks and Caicos. Can I claim compensation?",
       "on_current_site": false,
@@ -1420,7 +1420,7 @@
       "urgent": false
     },
     {
-      "id": "q119",
+      "id": "i-was-injured-on-vacation-and-have-gone-home-can-i-still-claim",
       "section": "Personal injury",
       "question": "I was injured on vacation and have gone home. Can I still claim?",
       "on_current_site": false,
@@ -1432,7 +1432,7 @@
       "urgent": false
     },
     {
-      "id": "q120",
+      "id": "how-long-do-i-have-to-make-a-personal-injury-claim",
       "section": "Personal injury",
       "question": "How long do I have to make a personal injury claim?",
       "on_current_site": false,
@@ -1444,7 +1444,7 @@
       "urgent": false
     },
     {
-      "id": "q121",
+      "id": "can-you-handle-my-matter-if-i-m-in-a-different-time-zone",
       "section": "Client service and practical questions",
       "question": "Can you handle my matter if I'm in a different time zone?",
       "on_current_site": true,
@@ -1456,7 +1456,7 @@
       "urgent": false
     },
     {
-      "id": "q122",
+      "id": "how-will-you-keep-me-updated",
       "section": "Client service and practical questions",
       "question": "How will you keep me updated?",
       "on_current_site": true,
@@ -1468,7 +1468,7 @@
       "urgent": false
     },
     {
-      "id": "q123",
+      "id": "how-do-i-use-the-client-portal",
       "section": "Client service and practical questions",
       "question": "How do I use the client portal?",
       "on_current_site": false,
@@ -1480,7 +1480,7 @@
       "urgent": false
     },
     {
-      "id": "q124",
+      "id": "how-quickly-will-someone-respond-to-my-enquiry",
       "section": "Client service and practical questions",
       "question": "How quickly will someone respond to my enquiry?",
       "on_current_site": false,
@@ -1492,7 +1492,7 @@
       "urgent": false
     },
     {
-      "id": "q125",
+      "id": "do-you-offer-notary-services",
       "section": "Client service and practical questions",
       "question": "Do you offer notary services?",
       "on_current_site": false,
@@ -1504,7 +1504,7 @@
       "urgent": false
     },
     {
-      "id": "q126",
+      "id": "do-you-do-pro-bono-work",
       "section": "Client service and practical questions",
       "question": "Do you do pro bono work?",
       "on_current_site": false,
@@ -1516,7 +1516,7 @@
       "urgent": false
     },
     {
-      "id": "q127",
+      "id": "are-you-hiring",
       "section": "Client service and practical questions",
       "question": "Are you hiring?",
       "on_current_site": false,

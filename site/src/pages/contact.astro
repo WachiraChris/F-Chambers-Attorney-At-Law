@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import { SITE } from '../config/site';
+const contactPage = { '@context': 'https://schema.org', '@type': 'ContactPage', url: `${SITE.url}/contact/`, about: { '@id': `${SITE.url}/#firm` } };
+---
+<BaseLayout title="Contact F Chambers | Book a Consultation in Turks & Caicos" description={`Book a consultation with F Chambers in Providenciales. Call ${SITE.phone.display}, WhatsApp ${SITE.whatsapp.display}, email us, or start your enquiry online. In person or by video.`} schema={[contactPage]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Contact' }]} />
+      <h1>Contact us &amp; book a consultation</h1>
+      <p class="lead">Tell us briefly what you need. We'll run a conflict check, route your enquiry to the right attorney, and confirm a consultation – in person in Providenciales or by video from anywhere in the world.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-main">
+        <div class="card enquiry">
+          <span class="eyebrow">Fastest way to get started</span>
+          <h2>Start your enquiry online</h2>
+          <p class="muted">Our secure enquiry form takes about three minutes. Your details go straight to our intake team.</p>
+          <a class="btn btn--gold btn--lg" href={SITE.links.intake} rel="noopener" target="_blank"><Icon name="calendar" /> Start your enquiry</a>
+          <p class="fee">{SITE.consultation.feeNote}</p>
+        </div>
+
+        <div class="grid grid--2 methods">
+          <a class="card card--link method" href={`tel:${SITE.phone.tel}`}>
+            <div class="icon-badge"><Icon name="phone" /></div>
+            <h3>Call</h3>
+            <p>{SITE.phone.display}</p>
+          </a>
+          <a class="card card--link method" href={SITE.whatsapp.link} rel="noopener" target="_blank">
+            <div class="icon-badge wa"><Icon name="whatsapp" /></div>
+            <h3>WhatsApp</h3>
+            <p>{SITE.whatsapp.display}</p>
+          </a>
+          {SITE.email && (
+            <a class="card card--link method" href={`mailto:${SITE.email}`}>
+              <div class="icon-badge"><Icon name="mail" /></div>
+              <h3>Email</h3>
+              <p>{SITE.email}</p>
+            </a>
+          )}
+          <a class="card card--link method" href={SITE.mapLink} rel="noopener" target="_blank">
+            <div class="icon-badge"><Icon name="pin" /></div>
+            <h3>Visit</h3>
+            <p>{SITE.address.line1}, {SITE.address.street}, {SITE.address.city} {SITE.address.postalCode}</p>
+          </a>
+        </div>
+
+        <div class="card urgent">
+          <h2 class="h3"><Icon name="alert" /> Urgent matters</h2>
+          <p>If someone has been arrested, you have a court deadline within days, or you are facing immigration detention or removal, call <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a> or WhatsApp us and say it is urgent. If anyone is in immediate danger, call <strong>911</strong>.</p>
+        </div>
+
+        <div class="prose next">
+          <h2>What happens after you contact us</h2>
+          <ol>
+            <li><strong>Conflict check.</strong> We confirm we do not act for anyone else involved. Please give the names of the other parties, but don't send detailed confidential information yet.</li>
+            <li><strong>Routing.</strong> Your enquiry goes to the attorney or team best suited to your matter.</li>
+            <li><strong>Consultation.</strong> We confirm a time, the fee and how to pay. Consultations are in person or by video.</li>
+            <li><strong>Engagement.</strong> If you'd like us to act, we send an engagement letter with the scope and fees, and request ID documents.</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="contact-side">
+        <div class="card">
+          <h2 class="h3">Office hours</h2>
+          <p><Icon name="clock" size={18} /> {SITE.hours.display}</p>
+          <p class="muted small">Calls with overseas clients can be arranged outside these hours.</p>
+          <h2 class="h3">Address</h2>
+          <address>{SITE.name}<br />{SITE.address.line1}<br />{SITE.address.street}<br />{SITE.address.city} {SITE.address.postalCode}<br />{SITE.address.country}</address>
+        </div>
+        <div class="map">
+          <iframe src={SITE.mapEmbed} title="Map showing the F Chambers office in Providenciales" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container narrow">
+      <FaqList ids={['do-you-offer-an-initial-consultation-is-it-free', 'what-information-should-i-prepare-before-my-first-call', 'why-do-you-need-to-run-a-conflict-check', 'do-you-act-for-clients-who-are-not-in-turks-and-caicos', 'is-my-communication-with-the-firm-confidential', 'how-do-you-charge-for-legal-services']} heading="Before you get in touch" />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .contact-grid { display: grid; gap: 32px; }
+  @media (min-width: 980px) { .contact-grid { grid-template-columns: minmax(0, 1fr) 380px; } }
+  .contact-main { display: grid; gap: 24px; align-content: start; }
+  .enquiry { border-top: 4px solid var(--gold-500); }
+  .btn--lg { font-size: 1.05rem; padding: 1em 1.8em; }
+  .fee { font-size: 0.88rem; color: var(--ink-soft); margin: 14px 0 0; }
+  .methods { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .method { text-decoration: none; color: inherit; }
+  .method h3 { margin-bottom: 4px; }
+  .method p { margin: 0; color: var(--ink-soft); }
+  .wa { background: #dff5e7; color: var(--whatsapp); }
+  .urgent { background: #fdf3f3; border-color: #f0c4c4; }
+  .urgent h2 { display: flex; gap: 8px; align-items: center; color: var(--danger); }
+  .urgent p { margin: 0; }
+  .h3 { font-size: 1.3rem; }
+  .contact-side { display: grid; gap: 20px; align-content: start; }
+  .contact-side p { display: flex; gap: 8px; align-items: center; }
+  .small { font-size: 0.88rem; }
+  address { font-style: normal; }
+  .map { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4/3; }
+  .map iframe { width: 100%; height: 100%; border: 0; }
+</style>

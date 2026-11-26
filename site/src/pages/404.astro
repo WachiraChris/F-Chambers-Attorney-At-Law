@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRACTICE_GROUPS } from '../data/nav';
+---
+<BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Sorry, we can't find that page</h1>
+      <p class="lead">It may have moved when we updated our website. Try one of these instead:</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="/">Home</a>
+        <a class="btn btn--ghost-light" href="/practice-areas/">Practice areas</a>
+        <a class="btn btn--ghost-light" href="/faqs/">Legal FAQs</a>
+        <a class="btn btn--ghost-light" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="container grid grid--3">
+    {PRACTICE_GROUPS.map((g) => <div class="card"><h2 style="font-size:1.3rem"><a href={g.href}>{g.label}</a></h2><ul>{g.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul></div>)}
+  </div></section>
+</BaseLayout>

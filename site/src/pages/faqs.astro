@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import ConsultCard from '../components/ConsultCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { visibleFaqs, FAQ_SECTIONS, faqSchema, slugify } from '../lib/faqs';
+
+const sections = FAQ_SECTIONS.map((s) => ({ name: s, id: slugify(s), items: visibleFaqs({ sections: [s] }) })).filter((s) => s.items.length);
+const all = sections.flatMap((s) => s.items);
+const schema = faqSchema(all);
+---
+<BaseLayout
+  title="Turks and Caicos Legal FAQs"
+  description="Answers to the most common Turks and Caicos legal questions – property and stamp duty, work permits and residency, starting a business, employment, divorce, wills and probate, court cases and arrests."
+  schema={schema ? [schema] : []}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'FAQs' }]} />
+      <h1>Turks and Caicos legal FAQs</h1>
+      <p class="lead">Straight answers to the questions our clients ask most. This is general information, not legal advice – for advice on your situation, book a consultation with one of our attorneys.</p>
+      <p class="reviewed">Last updated November 2026</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container with-sidebar">
+      <div>
+        <nav class="toc card" aria-label="FAQ topics">
+          <h2 class="toc__h">Jump to a topic</h2>
+          <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.name} <span>({s.items.length})</span></a></li>)}</ul>
+        </nav>
+        {sections.map((s) => (
+          <section class="faq-section" id={s.id} aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}>{s.name}</h2>
+            <FaqList entries={s.items} emitSchema={false} />
+          </section>
+        ))}
+      </div>
+      <div class="sidebar"><div class="sidebar__sticky"><ConsultCard title="Didn’t find your answer?" text="Ask us directly. We’ll confirm whether we can help and arrange a consultation." /></div></div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .reviewed { font-size: 0.88rem; color: #9fabc3; margin: 0; }
+  .toc { margin-bottom: 40px; }
+  .toc__h { font-size: 1.2rem; }
+  .toc ul { list-style: none; padding: 0; margin: 0; columns: 2 260px; column-gap: 28px; }
+  .toc li { break-inside: avoid; padding: 4px 0; }
+  .toc a { text-decoration: none; font-weight: 550; }
+  .toc span { color: var(--ink-soft); font-weight: 400; font-size: 0.88rem; }
+  .faq-section { margin-bottom: 48px; }
+</style>

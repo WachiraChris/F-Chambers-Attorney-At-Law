@@ -1,0 +1,32 @@
+---
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Speak with a Turks and Caicos attorney',
+  text = 'Tell us briefly what you need. We run a conflict check, route you to the right attorney and confirm a consultation time – in person in Providenciales or by video from anywhere.',
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 id="cta-h">{title}</h2>
+      <p>{text}</p>
+      <p class="cta-band__note">{SITE.consultation.feeNote}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a href={SITE.links.intake} class="btn btn--gold" rel="noopener" target="_blank"><Icon name="calendar" /> Book a consultation</a>
+      <a href={`tel:${SITE.phone.tel}`} class="btn btn--ghost-light"><Icon name="phone" /> {SITE.phone.display}</a>
+      <a href={SITE.whatsapp.link} class="btn btn--whatsapp" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { background: radial-gradient(900px 300px at 10% 0%, rgba(195,154,69,.22), transparent 60%), var(--navy-900); color: #d3dbea; padding-block: clamp(48px, 6vw, 80px); }
+  .cta-band h2 { color: #fff; margin-bottom: 0.4em; }
+  .cta-band__inner { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 960px) { .cta-band__inner { grid-template-columns: 1.3fr 1fr; } }
+  .cta-band__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (min-width: 960px) { .cta-band__actions { justify-content: flex-end; } }
+  .cta-band__note { font-size: 0.88rem; color: #9fabc3; margin: 0; }
+</style>

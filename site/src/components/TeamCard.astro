@@ -1,0 +1,31 @@
+---
+interface Props { slug: string; name: string; role: string; photo?: string; compact?: boolean }
+const { slug, name, role, photo, compact = false } = Astro.props;
+const initials = name.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+<article class:list={['team-card', { 'team-card--compact': compact }]}>
+  <div class="team-card__img">
+    {photo ? <img src={photo} alt={`${name}, ${role} at F Chambers`} width="400" height="500" loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials}</span>}
+  </div>
+  <div class="team-card__body">
+    <h3><a href={`/about/${slug}/`}>{name}</a></h3>
+    <p>{role}</p>
+  </div>
+</article>
+<style>
+  .team-card { position: relative; background: var(--paper); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease; }
+  .team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .team-card__img { aspect-ratio: 4 / 5; background: linear-gradient(160deg, var(--navy-800), var(--navy-900)); display: grid; place-items: center; overflow: hidden; }
+  .team-card__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.03); transition: filter .3s ease, transform .4s ease; }
+  .team-card:hover .team-card__img img { filter: grayscale(0); transform: scale(1.03); }
+  .team-card__img span { font-family: var(--font-serif); font-size: 3rem; color: var(--gold-300); }
+  .team-card__body { padding: 16px 18px 18px; }
+  .team-card h3 { font-size: 1.12rem; margin: 0 0 2px; }
+  .team-card h3 a { color: var(--navy-900); text-decoration: none; }
+  .team-card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .team-card p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.4; }
+  .team-card--compact { display: grid; grid-template-columns: 72px 1fr; align-items: center; }
+  .team-card--compact .team-card__img { aspect-ratio: 1; }
+  .team-card--compact .team-card__body { padding: 10px 14px; }
+  .team-card--compact h3 { font-size: 1rem; }
+</style>

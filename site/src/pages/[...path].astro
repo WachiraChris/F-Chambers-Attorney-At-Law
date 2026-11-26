@@ -1,0 +1,167 @@
+---
+/**
+ * Renders practice-area pages (src/content/practice) and general pages (src/content/pages)
+ * at their original WordPress URLs, e.g. /business-law/debt-recovery/ or /privacy-policy/.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ConsultCard from '../components/ConsultCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import TeamCard from '../components/TeamCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, REVIEW_MODE } from '../config/site';
+import { visibleFaqs } from '../lib/faqs';
+
+export async function getStaticPaths() {
+  const practice = (await getCollection('practice')).filter((p) => REVIEW_MODE || !p.data.draft);
+  const pages = await getCollection('pages');
+  return [
+    ...practice.map((entry) => ({ params: { path: entry.data.path }, props: { kind: 'practice' as const, entry } })),
+    ...pages.map((entry) => ({ params: { path: entry.data.path }, props: { kind: 'page' as const, entry } })),
+  ];
+}
+
+const { kind, entry } = Astro.props as any;
+const { Content } = await render(entry);
+const allPractice = await getCollection('practice');
+const team = await getCollection('team');
+const d = entry.data;
+
+let parent: any, children: any[] = [], related: any[] = [], people: any[] = [], faqs: any[] = [];
+if (kind === 'practice') {
+  parent = d.parent ? allPractice.find((p) => p.data.path === d.parent) : undefined;
+  children = allPractice.filter((p) => p.data.parent === d.path && (REVIEW_MODE || !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+  related = d.related.map((r: string) => allPractice.find((p) => p.data.path === r)).filter(Boolean);
+  people = d.team.map((s: string) => team.find((t) => t.id === s)).filter(Boolean);
+  faqs = visibleFaqs({ sections: d.faqSections, ids: d.faqIds });
+}
+
+const crumbs = kind === 'practice'
+  ? [{ label: 'Practice Areas', href: '/practice-areas/' }, ...(parent ? [{ label: parent.data.navTitle, href: `/${parent.data.path}/` }] : []), { label: d.navTitle }]
+  : [{ label: d.title }];
+
+const serviceSchema = kind === 'practice' ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE.url}/${d.path}/#service`,
+  name: d.title,
+  serviceType: d.navTitle,
+  description: d.description,
+  url: `${SITE.url}/${d.path}/`,
+  provider: { '@id': `${SITE.url}/#firm` },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Turks and Caicos Islands' },
+}] : [];
+const GROUP_LABEL: Record<string, string> = { 'real-estate': 'Real Estate', business: 'Business & Corporate', immigration: 'Immigration & Employment', disputes: 'Disputes & Defence', 'private-client': 'Family & Estates' };
+---
+<BaseLayout title={d.seoTitle ?? d.title} description={d.description} noindex={d.noindex} schema={serviceSchema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      {kind === 'practice' && <span class="eyebrow">{GROUP_LABEL[d.group]}</span>}
+      <h1>{d.title}{REVIEW_MODE && d.draft && <span class="review-flag">Draft</span>}</h1>
+      {kind === 'practice' && <p class="lead">{d.intro}</p>}
+      {kind === 'practice' && (
+        <div class="btn-row hero-actions">
+          <a href={SITE.links.intake} class="btn btn--gold" rel="noopener" target="_blank"><Icon name="calendar" /> Book a consultation</a>
+          <a href={`tel:${SITE.phone.tel}`} class="btn btn--ghost-light"><Icon name="phone" /> {SITE.phone.display}</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {kind === 'practice' ? (
+    <>
+      {d.highlights.length > 0 && (
+        <section class="highlights">
+          <div class="container">
+            <ul class="highlights__list">
+              {d.highlights.map((h: string) => <li><Icon name="shield" size={18} /> {h}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+      <section class="section">
+        <div class="container with-sidebar">
+          <div>
+            <article class="prose">
+              <Content />
+            </article>
+
+            {children.length > 0 && (
+              <div class="subpages">
+                <h2>{d.navTitle}: how we can help</h2>
+                <div class="grid grid--2">
+                  {children.map((c) => (
+                    <div class="card card--link">
+                      <div class="icon-badge"><Icon name={c.data.icon} /></div>
+                      <h3><a class="stretched" href={`/${c.data.path}/`}>{c.data.navTitle}</a></h3>
+                      <p class="muted">{c.data.description}</p>
+                      <span class="more">Learn more →</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {faqs.length > 0 && (
+              <div class="page-faqs" id="faqs">
+                <FaqList entries={faqs} heading={`${d.navTitle}: frequently asked questions`} intro="Short answers to the questions clients ask us most. Every matter is different – book a consultation for advice on your situation." />
+                <p class="more-faqs"><a href="/faqs/">See all Turks and Caicos legal FAQs →</a></p>
+              </div>
+            )}
+          </div>
+
+          <div class="sidebar">
+            <div class="sidebar__sticky">
+              <ConsultCard title={d.cta?.title} text={d.cta?.text} urgent={d.urgent} />
+              {people.length > 0 && (
+                <div class="card">
+                  <h2 class="side-h">Your {d.navTitle.toLowerCase()} team</h2>
+                  <div class="side-team">
+                    {people.map((p) => <TeamCard compact slug={p.id} name={p.data.name} role={p.data.role} photo={p.data.photo} />)}
+                  </div>
+                </div>
+              )}
+              {(parent || related.length > 0) && (
+                <nav class="card" aria-label="Related practice areas">
+                  <h2 class="side-h">Related services</h2>
+                  <ul class="side-links">
+                    {parent && <li><a href={`/${parent.data.path}/`}>{parent.data.navTitle} overview</a></li>}
+                    {related.map((r) => <li><a href={`/${r.data.path}/`}>{r.data.navTitle}</a></li>)}
+                  </ul>
+                </nav>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  ) : (
+    <section class="section section--paper">
+      <div class="container">
+        <article class="prose">
+          <Content />
+          {d.updated && <p class="muted"><em>Last updated: {d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</em></p>}
+        </article>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero-actions { margin-top: 26px; }
+  .highlights { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .highlights__list { list-style: none; margin: 0; padding: 18px 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 550; color: var(--navy-800); font-size: 0.95rem; }
+  .highlights__list li { display: flex; align-items: center; gap: 8px; }
+  .highlights__list :global(svg) { color: var(--gold-600); }
+  .subpages, .page-faqs { margin-top: clamp(40px, 5vw, 64px); max-width: 860px; }
+  .more-faqs { margin-top: 18px; font-weight: 600; }
+  .side-h { font-size: 1.15rem; margin-bottom: 14px; }
+  .side-team { display: grid; gap: 10px; }
+  .side-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .side-links a { text-decoration: none; font-weight: 550; }
+  .side-links a::before { content: '→ '; color: var(--gold-600); }
+</style>

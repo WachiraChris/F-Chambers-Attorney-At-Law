@@ -1,0 +1,151 @@
+---
+import { SITE } from '../config/site';
+import { PRACTICE_GROUPS, MAIN_NAV } from '../data/nav';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const practiceActive = PRACTICE_GROUPS.some((g) => g.items.some((i) => path.startsWith(i.href))) || path.startsWith('/practice-areas/');
+---
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span class="topbar__hours"><Icon name="clock" size={15} /> {SITE.hours.display}</span>
+    <div class="topbar__links">
+      <a href={`tel:${SITE.phone.tel}`}><Icon name="phone" size={15} /> {SITE.phone.display}</a>
+      <a href={SITE.whatsapp.link} rel="noopener" target="_blank"><Icon name="whatsapp" size={15} /> WhatsApp</a>
+      <a href="/client-resources/" class="topbar__portal"><Icon name="lock" size={15} /> Client Resources</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" aria-label={`${SITE.name} – home`}>
+      <img src="/images/site/logo.webp" alt="F Chambers – Fulfords, your international business & legal advisors" width="1360" height="256" fetchpriority="high" />
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--mega">
+          <a href="/practice-areas/" class:list={['nav__link', { 'is-active': practiceActive }]} aria-haspopup="true">
+            Practice Areas <Icon name="chevron" size={16} class="nav__chev" />
+          </a>
+          <div class="mega" role="region" aria-label="Practice areas">
+            <div class="mega__grid">
+              {PRACTICE_GROUPS.map((g) => (
+                <div class="mega__col">
+                  <a href={g.href} class="mega__title"><Icon name={g.icon} size={18} /> {g.label}</a>
+                  <ul>
+                    {g.items.map((i) => <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div class="mega__foot">
+              <span>Not sure which area applies? We'll route your enquiry to the right attorney.</span>
+              <a href="/contact/" class="btn btn--navy">Talk to us <Icon name="arrow" size={16} /></a>
+            </div>
+          </div>
+        </li>
+        {MAIN_NAV.slice(1).map((l) => (
+          <li class="nav__item"><a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav__mobile-extra">
+        <a href={`tel:${SITE.phone.tel}`} class="btn btn--ghost-light"><Icon name="phone" /> Call {SITE.phone.display}</a>
+        <a href={SITE.whatsapp.link} class="btn btn--whatsapp" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp us</a>
+      </div>
+    </nav>
+
+    <div class="site-header__cta">
+      <a href={SITE.links.intake} class="btn btn--gold header-book" rel="noopener" target="_blank" data-track="book_consultation">
+        <Icon name="calendar" /> <span>Book a Consultation</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const header = document.getElementById('site-header');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    header?.classList.toggle('is-open', !open);
+    document.body.classList.toggle('nav-open', !open);
+  });
+  // Mobile: tap "Practice Areas" toggles its sub-menu instead of navigating.
+  document.querySelector('.nav__item--mega > .nav__link')?.addEventListener('click', (e) => {
+    if (window.matchMedia('(max-width: 1079px)').matches) {
+      e.preventDefault();
+      (e.currentTarget as HTMLElement).parentElement?.classList.toggle('is-expanded');
+    }
+  });
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .topbar { background: var(--navy-950); color: #b9c3d8; font-size: 0.82rem; }
+  .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 38px; }
+  .topbar a, .topbar span { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; white-space: nowrap; }
+  .topbar a:hover { color: var(--gold-300); }
+  .topbar__links { display: flex; gap: 22px; }
+  @media (max-width: 760px) { .topbar .topbar__hours { display: none; } .topbar__inner { justify-content: center; } .topbar__links { gap: 18px; } }
+  @media (max-width: 480px) { .topbar .topbar__portal { display: none; } }
+
+  .site-header { position: sticky; top: 0; z-index: 100; background: var(--navy-900); transition: box-shadow .2s ease; }
+  .site-header.is-scrolled { box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
+  .brand img { height: 46px; width: auto; }
+  @media (max-width: 420px) { .brand img { height: 36px; } }
+
+  .nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
+  .nav__link { display: inline-flex; align-items: center; gap: 4px; color: #e6ebf4; text-decoration: none; font-weight: 550; font-size: 0.96rem; padding: 10px 14px; border-radius: 8px; }
+  .nav__link:hover, .nav__link.is-active { color: var(--gold-300); }
+  .nav__link.is-active { box-shadow: inset 0 -2px 0 var(--gold-500); border-radius: 0; }
+  .nav__mobile-extra { display: none; }
+
+  .nav__item--mega { position: static; }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); box-shadow: var(--shadow-md); border-top: 3px solid var(--gold-500); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+  .nav__item--mega:hover .mega, .nav__item--mega:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
+  .mega__grid { max-width: var(--container); margin: 0 auto; padding: 28px var(--gutter) 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .mega__title { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-weight: 600; color: var(--navy-900); text-decoration: none; font-size: 1.08rem; margin-bottom: 10px; }
+  .mega__title :global(svg) { color: var(--gold-600); }
+  .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .mega li a { display: block; padding: 5px 0; color: var(--ink-soft); text-decoration: none; font-size: 0.93rem; line-height: 1.4; }
+  .mega li a:hover, .mega li a[aria-current] { color: var(--navy-700); text-decoration: underline; }
+  .mega__foot { max-width: var(--container); margin: 0 auto; padding: 14px var(--gutter) 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.93rem; }
+
+  .site-header__cta { display: flex; align-items: center; gap: 10px; }
+  .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 10px; width: 46px; height: 46px; align-items: center; justify-content: center; cursor: pointer; }
+  .menu-toggle :global(.i-close) { display: none; }
+  .is-open .menu-toggle :global(.i-open) { display: none; }
+  .is-open .menu-toggle :global(.i-close) { display: block; }
+
+  @media (max-width: 1279px) { .nav__link { padding: 10px 9px; font-size: 0.92rem; } }
+  @media (max-width: 1079px) {
+    .menu-toggle { display: inline-flex; }
+    .header-book span { display: none; }
+    .header-book { padding: 0.75em; }
+    .nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 78px); background: var(--navy-900); padding: 12px var(--gutter) 32px; overflow-y: auto; display: none; }
+    .is-open .nav { display: block; }
+    .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav__link { padding: 16px 4px; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,.08); justify-content: space-between; width: 100%; }
+    .nav__link.is-active { box-shadow: none; }
+    .mega { position: static; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; border-top: 0; background: transparent; }
+    .nav__item--mega.is-expanded .mega { display: block; }
+    .nav__item--mega:hover .mega { display: none; }
+    .nav__item--mega.is-expanded:hover .mega { display: block; }
+    .nav__item--mega.is-expanded :global(.nav__chev) { transform: rotate(180deg); }
+    .mega__grid { grid-template-columns: 1fr; padding: 8px 0 12px; gap: 14px; }
+    .mega__title { color: #fff; }
+    .mega li a { color: #c9d2e3; padding: 7px 0 7px 26px; }
+    .mega__foot { display: none; }
+    .nav__mobile-extra { display: grid; gap: 10px; margin-top: 24px; }
+  }
+  :global(body.nav-open) { overflow: hidden; }
+</style>

@@ -1,0 +1,64 @@
+---
+import { SITE } from '../config/site';
+import { FOOTER_NAV, PRACTICE_GROUPS } from '../data/nav';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/images/site/footer-logo.webp" alt="F Chambers" width="1600" height="304" loading="lazy" />
+      <p>{SITE.description}</p>
+      <address>
+        <a href={SITE.mapLink} rel="noopener" target="_blank"><Icon name="pin" size={18} /><span>{SITE.address.line1}, {SITE.address.street}<br />{SITE.address.city} {SITE.address.postalCode}, {SITE.address.country}</span></a>
+        <a href={`tel:${SITE.phone.tel}`}><Icon name="phone" size={18} /><span>{SITE.phone.display}</span></a>
+        <a href={SITE.whatsapp.link} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /><span>WhatsApp {SITE.whatsapp.display}</span></a>
+        {SITE.email && <a href={`mailto:${SITE.email}`}><Icon name="mail" size={18} /><span>{SITE.email}</span></a>}
+        <span><Icon name="clock" size={18} /><span>{SITE.hours.display}</span></span>
+      </address>
+      <div class="footer__social">
+        <a href={SITE.social.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+        <a href={SITE.social.facebook} rel="noopener" target="_blank" aria-label="Facebook"><Icon name="facebook" size={18} /></a>
+        <a href={SITE.social.instagram} rel="noopener" target="_blank" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+      </div>
+    </div>
+    <div>
+      <h2 class="footer__h">Practice Areas</h2>
+      <ul>{PRACTICE_GROUPS.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+        <li><a href="/criminal-defence/">Criminal Defence</a></li>
+        <li><a href="/wills-and-probate/">Wills & Probate</a></li>
+        <li><a href="/practice-areas/">All practice areas →</a></li>
+      </ul>
+    </div>
+    {FOOTER_NAV.map((col) => (
+      <div>
+        <h2 class="footer__h">{col.title}</h2>
+        <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="container footer__legal">
+    <p>© {year} {SITE.name}. All rights reserved. F Chambers is regulated as a law firm in the Turks and Caicos Islands.</p>
+    <p>The information on this website is general information, not legal advice. Contacting us does not create a lawyer–client relationship until we confirm in writing that we can act for you.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-950); color: #aab5cb; font-size: 0.95rem; padding-top: clamp(48px, 6vw, 80px); }
+  .footer a { color: #d6ddea; text-decoration: none; }
+  .footer a:hover { color: var(--gold-300); }
+  .footer__grid { display: grid; gap: 36px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .footer__grid { grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr; } }
+  .footer__brand img { width: 260px; margin-bottom: 18px; }
+  .footer__brand p { max-width: 420px; }
+  address { font-style: normal; display: grid; gap: 10px; margin: 18px 0; }
+  address a, address > span { display: flex; gap: 10px; align-items: flex-start; }
+  address :global(svg) { flex: none; margin-top: 3px; color: var(--gold-500); }
+  .footer__h { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); margin: 6px 0 14px; font-weight: 650; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+  .footer__social { display: flex; gap: 10px; }
+  .footer__social a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; }
+  .footer__legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 44px; padding-block: 22px 96px; font-size: 0.82rem; color: #8592ab; }
+  .footer__legal p { margin: 0 0 6px; }
+</style>

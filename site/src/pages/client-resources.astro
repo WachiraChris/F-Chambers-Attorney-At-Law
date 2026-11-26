@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout title="Client Resources & Payments" description="Existing F Chambers clients: make a secure payment, access the client portal, send documents, and see what ID we need to open your file.">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Client Resources' }]} />
+      <h1>Client resources</h1>
+      <p class="lead">Everything existing and new clients need in one place: secure payments, the client portal, and how to get your file opened quickly.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid--3">
+      <div class="card">
+        <div class="icon-badge"><Icon name="card" /></div>
+        <h2 class="h3">Make a payment</h2>
+        <p class="muted">Pay invoices, deposits on account and consultation fees securely by card through our payment partner, Fygaro.</p>
+        <a class="btn btn--navy" href={SITE.links.payment} rel="noopener" target="_blank">Pay online</a>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><Icon name="lock" /></div>
+        <h2 class="h3">Client portal</h2>
+        <p class="muted">Share documents securely and check the progress of your matter. Your attorney will send you an invitation when your file is opened.</p>
+        <a class="btn btn--navy" href={SITE.links.clientPortal} rel="noopener" target="_blank">Open the portal</a>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><Icon name="calendar" /></div>
+        <h2 class="h3">New enquiry</h2>
+        <p class="muted">Not yet a client? Start an enquiry online and we'll run a conflict check and arrange a consultation.</p>
+        <a class="btn btn--gold" href={SITE.links.intake} rel="noopener" target="_blank">Start your enquiry</a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container with-sidebar">
+      <div class="prose">
+        <h2>Opening your file: what we need</h2>
+        <p>As a regulated firm we must verify every client before we start work. Having these ready will avoid delays:</p>
+        <ul class="checklist">
+          <li><strong>Individuals:</strong> certified copy of your passport, proof of address dated within the last three months, and information about the source of funds for the transaction.</li>
+          <li><strong>Companies:</strong> certificate of incorporation, constitutional documents, registers of directors and shareholders, beneficial ownership details, and ID for directors and owners of 10% or more.</li>
+          <li><strong>Trusts:</strong> the trust deed and ID for trustees, settlors and principal beneficiaries.</li>
+          <li><strong>Signed engagement letter</strong> and any deposit on account.</li>
+        </ul>
+        <p>Documents can be certified by a lawyer, notary or bank official in your country. Ask us if you are unsure.</p>
+      </div>
+      <FaqList ids={['how-do-i-formally-instruct-f-chambers', 'what-id-documents-will-you-need-from-me', 'how-can-i-pay', 'how-will-you-keep-me-updated', 'how-do-i-use-the-client-portal']} heading="Common questions" headingLevel="h2" />
+    </div>
+  </section>
+</BaseLayout>
+<style>.h3 { font-size: 1.35rem; }</style>

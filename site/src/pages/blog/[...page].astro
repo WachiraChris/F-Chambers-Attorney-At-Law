@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { REVIEW_MODE } from '../../config/site';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('blog'))
+    .filter((p) => REVIEW_MODE || !p.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return paginate(posts, { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const guides = page.currentPage === 1
+  ? (await getCollection('blog')).filter((p) => p.data.guide && (REVIEW_MODE || !p.data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3)
+  : [];
+const title = page.currentPage === 1 ? 'Legal Insights & News from Turks and Caicos' : `Legal Insights – Page ${page.currentPage}`;
+---
+<BaseLayout title={title} description="Legal guides, case updates and news from F Chambers – practical insight on Turks and Caicos real estate, business, immigration, employment and the courts.">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={page.currentPage === 1 ? [{ label: 'Insights' }] : [{ label: 'Insights', href: '/blog/' }, { label: `Page ${page.currentPage}` }]} />
+      <h1>Insights</h1>
+      <p class="lead">Practical guides to Turks and Caicos law, case results and news from the F Chambers team.</p>
+    </div>
+  </section>
+
+  {guides.length > 0 && (
+    <section class="section section--paper section--tight">
+      <div class="container">
+        <h2>Featured guides</h2>
+        <div class="grid grid--3">
+          {guides.map((p) => <PostCard slug={p.id} title={p.data.title} description={p.data.description} date={p.data.pubDate} image={p.data.heroImage} guide />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      {page.currentPage === 1 && <h2>Latest</h2>}
+      <div class="grid grid--3">
+        {page.data.map((p) => <PostCard slug={p.id} title={p.data.title} description={p.data.description} date={p.data.pubDate} image={p.data.heroImage} guide={p.data.guide} />)}
+      </div>
+      <nav class="pager" aria-label="Pagination">
+        {page.url.prev ? <a class="btn btn--ghost" href={page.url.prev}>← Newer</a> : <span />}
+        <span class="muted">Page {page.currentPage} of {page.lastPage}</span>
+        {page.url.next ? <a class="btn btn--ghost" href={page.url.next}>Older →</a> : <span />}
+      </nav>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 12px; }
+</style>

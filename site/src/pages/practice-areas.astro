@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { REVIEW_MODE } from '../config/site';
+
+const all = (await getCollection('practice')).filter((p) => REVIEW_MODE || !p.data.draft);
+const GROUPS = [
+  { key: 'real-estate', label: 'Real Estate', text: 'Buying, selling, developing and leasing property in the Turks and Caicos Islands.' },
+  { key: 'business', label: 'Business & Corporate', text: 'Setting up, running, financing and protecting businesses – with F Corporate.' },
+  { key: 'immigration', label: 'Immigration & Employment', text: 'Work permits, residency, status applications and workplace law.' },
+  { key: 'disputes', label: 'Disputes & Defence', text: 'Litigation, criminal defence, mediation, arbitration and injury claims.' },
+  { key: 'private-client', label: 'Family & Estates', text: 'Divorce, children, wills, probate and estates.' },
+];
+---
+<BaseLayout title="Practice Areas | Turks & Caicos Law Firm" description="Explore F Chambers' practice areas: real estate, business and corporate, immigration, employment, litigation, criminal defence, mediation, personal injury, family law, and wills and probate in the Turks and Caicos Islands.">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Practice Areas' }]} />
+      <h1>Practice areas</h1>
+      <p class="lead">From your first property purchase to complex commercial disputes, F Chambers advises individuals, families and businesses on every major area of Turks and Caicos law.</p>
+    </div>
+  </section>
+  {GROUPS.map((g, i) => {
+    const items = all.filter((p) => p.data.group === g.key).sort((a, b) => a.data.order - b.data.order);
+    return (
+      <section class:list={['section section--tight', { 'section--paper': i % 2 === 0 }]} id={g.key}>
+        <div class="container">
+          <div class="section-head">
+            <h2>{g.label}</h2>
+            <p class="muted">{g.text}</p>
+          </div>
+          <div class="grid grid--3">
+            {items.map((p) => (
+              <div class="card card--link">
+                <div class="icon-badge"><Icon name={p.data.icon} /></div>
+                <h3><a class="stretched" href={`/${p.data.path}/`}>{p.data.navTitle}</a></h3>
+                <p class="muted">{p.data.description}</p>
+                <span class="more">Learn more →</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config/site';
+import { TESTIMONIALS } from '../data/home';
+---
+<BaseLayout title="Client Reviews & Testimonials" description="What clients say about F Chambers Attorneys at Law in Providenciales, Turks and Caicos Islands. Read reviews and share your own experience.">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Reviews' }]} />
+      <h1>Client reviews</h1>
+      <p class="lead">We’re proud of the trust our clients place in us. Here is what some of them have said.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <!-- REVIEW: add more testimonials (with permission) in src/data/home.ts – 10–20 text reviews perform best. -->
+      <div class="grid grid--2">
+        {TESTIMONIALS.map((t) => (
+          <figure class="card quote">
+            <div class="stars" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}</div>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <figcaption>— {t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="card leave">
+        <div>
+          <h2>Worked with us?</h2>
+          <p class="muted">Your review helps other people find the right legal help. It only takes a minute.</p>
+        </div>
+        <a class="btn btn--gold" href={SITE.links.googleReviews} rel="noopener" target="_blank"><Icon name="star" /> Review us on Google</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .quote { margin: 0; }
+  .stars { display: flex; gap: 2px; color: var(--gold-500); margin-bottom: 10px; }
+  .stars :global(svg) { fill: currentColor; }
+  blockquote { margin: 0 0 12px; font-size: 1.05rem; }
+  figcaption { font-weight: 600; color: var(--navy-800); }
+  .leave { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .leave h2 { margin-bottom: 4px; }
+  .leave p { margin: 0; }
+</style>

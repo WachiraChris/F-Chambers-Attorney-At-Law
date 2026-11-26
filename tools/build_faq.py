@@ -39,7 +39,7 @@ def parse():
                 entries.append(cur)
             q = m.group(1).strip()
             cur = {
-                "id": f"q{len(entries) + 1:03d}",
+                "id": re.sub(r"[^a-z0-9]+", "-", q.replace("★", "").lower()).strip("-")[:70].rstrip("-"),
                 "section": section,
                 "question": q.replace("★", "").strip(),
                 "on_current_site": "★" in q,
@@ -92,6 +92,9 @@ def main():
         ],
     }
     (ROOT / "schema" / "faqpage.jsonld").write_text(json.dumps(schema, indent=2, ensure_ascii=False), encoding="utf-8")
+    site_data = ROOT / "site" / "src" / "data"
+    if site_data.is_dir():
+        (site_data / "faqs.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False), encoding="utf-8")
     secs = {}
     for e in entries:
         secs[e["section"]] = secs.get(e["section"], 0) + 1

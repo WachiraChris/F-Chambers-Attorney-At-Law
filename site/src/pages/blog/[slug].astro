@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ConsultCard from '../../components/ConsultCard.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE, REVIEW_MODE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter((p) => REVIEW_MODE || !p.data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const team = await getCollection('team');
+const author = d.author ? team.find((t) => t.id === d.author) : undefined;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const all = (await getCollection('blog')).filter((p) => p.id !== entry.id && !p.data.noindex && (REVIEW_MODE || !p.data.draft));
+const related = all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const description = d.description || `${d.title} – insight from F Chambers Attorneys at Law, Turks and Caicos Islands.`;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  mainEntityOfPage: `${SITE.url}/blog/${entry.id}/`,
+  ...(d.heroImage ? { image: `${SITE.url}${d.heroImage}` } : {}),
+  author: author
+    ? { '@type': 'Person', '@id': `${SITE.url}/about/${author.id}/#person`, name: author.data.name, url: `${SITE.url}/about/${author.id}/` }
+    : { '@type': 'Organization', '@id': `${SITE.url}/#firm`, name: SITE.name },
+  publisher: { '@id': `${SITE.url}/#firm` },
+};
+const toc = headings.filter((h) => h.depth === 2);
+---
+<BaseLayout title={d.title} description={description} image={d.heroImage} type="article" noindex={d.noindex} schema={[article]} publishedTime={d.pubDate.toISOString()} modifiedTime={(d.updatedDate ?? d.pubDate).toISOString()}>
+  <section class="page-hero">
+    <div class="container narrow-hero">
+      <Breadcrumbs items={[{ label: 'Insights', href: '/blog/' }, { label: d.title }]} />
+      <h1>{d.title}{REVIEW_MODE && d.draft && <span class="review-flag">Draft – verify before publishing</span>}</h1>
+      <p class="meta">
+        <time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time>
+        {d.updatedDate && d.updatedDate.valueOf() !== d.pubDate.valueOf() && <> · Updated {fmt(d.updatedDate)}</>}
+        {author ? <> · By <a href={`/about/${author.id}/`}>{author.data.name}</a></> : <> · F Chambers</>}
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container with-sidebar">
+      <div>
+        {d.heroImage && <img class="post-hero" src={d.heroImage} alt="" width="1400" height="788" />}
+        {d.guide && toc.length > 2 && (
+          <nav class="toc card" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <article class="prose">
+          <Content />
+        </article>
+        <aside class="post-note">
+          <p><strong>This article is general information, not legal advice.</strong> The law may have changed since publication. For advice on your situation, <a href={SITE.links.intake} rel="noopener" target="_blank">book a consultation</a> or call <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>.</p>
+        </aside>
+      </div>
+      <div class="sidebar"><div class="sidebar__sticky"><ConsultCard /></div></div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section section--paper">
+      <div class="container">
+        <h2>More insights</h2>
+        <div class="grid grid--3">
+          {related.map((p) => <PostCard slug={p.id} title={p.data.title} description={p.data.description} date={p.data.pubDate} image={p.data.heroImage} guide={p.data.guide} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .narrow-hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  .meta { color: #b9c3d8; font-size: 0.95rem; margin: 0; }
+  .meta a { color: var(--gold-300); }
+  .post-hero { border-radius: var(--radius-lg); margin-bottom: 32px; width: 100%; max-width: 760px; aspect-ratio: 16/9; object-fit: cover; }
+  .toc { max-width: 760px; margin-bottom: 32px; }
+  .toc ol { margin: 8px 0 0; padding-left: 1.2em; }
+  .post-note { max-width: 760px; margin-top: 40px; padding: 18px 20px; background: var(--navy-100); border-radius: var(--radius); font-size: 0.93rem; }
+  .post-note p { margin: 0; }
+</style>

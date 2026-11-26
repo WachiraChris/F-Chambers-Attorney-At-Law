@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ConsultCard from '../../components/ConsultCard.astro';
+import TeamCard from '../../components/TeamCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const team = await getCollection('team');
+  return team.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const practices = (await getCollection('practice')).filter((p) => p.data.team.includes(entry.id) && !p.data.draft);
+const colleagues = (await getCollection('team')).filter((t) => t.id !== entry.id && t.data.department === d.department).slice(0, 3);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE.url}/about/${entry.id}/#person`,
+  name: d.name,
+  jobTitle: d.role,
+  url: `${SITE.url}/about/${entry.id}/`,
+  ...(d.photo ? { image: `${SITE.url}${d.photo}` } : {}),
+  ...(d.email ? { email: d.email } : {}),
+  worksFor: { '@id': `${SITE.url}/#firm` },
+  knowsAbout: practices.map((p) => p.data.navTitle),
+  description: d.description,
+};
+---
+<BaseLayout title={`${d.name} – ${d.role}`} description={d.description || `${d.name}, ${d.role} at F Chambers Attorneys at Law, Providenciales, Turks and Caicos Islands.`} image={d.photo} schema={[person]}>
+  <section class="page-hero profile-hero">
+    <div class="container profile">
+      <div class="profile__photo">
+        {d.photo && <img src={d.photo} alt={`${d.name}`} width="400" height="500" />}
+      </div>
+      <div>
+        <Breadcrumbs items={[{ label: 'Our Team', href: '/about/' }, { label: d.name }]} />
+        <h1>{d.name}</h1>
+        <p class="profile__role">{d.role}</p>
+        <div class="btn-row">
+          {d.email && <a class="btn btn--gold" href={`mailto:${d.email}`}><Icon name="mail" /> Email {d.name.split(' ')[0]}</a>}
+          <a class="btn btn--ghost-light" href={`tel:${SITE.phone.tel}`}><Icon name="phone" /> {SITE.phone.display}</a>
+        </div>
+        {practices.length > 0 && (
+          <ul class="profile__practices">{practices.map((p) => <li><a class="tag" href={`/${p.data.path}/`}>{p.data.navTitle}</a></li>)}</ul>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container with-sidebar">
+      <article class="prose">
+        <h2>Biography</h2>
+        <Content />
+      </article>
+      <div class="sidebar"><div class="sidebar__sticky">
+        <ConsultCard />
+        {colleagues.length > 0 && (
+          <div class="card">
+            <h2 class="side-h">Colleagues</h2>
+            <div class="side-team">{colleagues.map((c) => <TeamCard compact slug={c.id} name={c.data.name} role={c.data.role} photo={c.data.photo} />)}</div>
+          </div>
+        )}
+      </div></div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .profile { display: grid; gap: 32px; align-items: end; }
+  @media (min-width: 760px) { .profile { grid-template-columns: 260px 1fr; } }
+  .profile__photo img { border-radius: var(--radius-lg); border: 4px solid rgba(255,255,255,.12); width: 100%; max-width: 260px; aspect-ratio: 4/5; object-fit: cover; object-position: top; }
+  .profile__role { color: var(--gold-300); font-weight: 600; font-size: 1.15rem; margin-top: -8px; }
+  .profile__practices { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .side-h { font-size: 1.15rem; margin-bottom: 14px; }
+  .side-team { display: grid; gap: 10px; }
+</style>

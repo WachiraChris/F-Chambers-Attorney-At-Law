@@ -1,0 +1,23 @@
+---
+interface Props { slug: string; title: string; description?: string; date: Date; image?: string; guide?: boolean }
+const { slug, title, description, date, image, guide } = Astro.props;
+const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="post-card card card--link">
+  {image && <div class="post-card__img"><img src={image} alt="" loading="lazy" decoding="async" width="640" height="360" /></div>}
+  <div class="post-card__body">
+    <p class="post-card__meta">{guide && <span class="tag">Guide</span>} <time datetime={date.toISOString()}>{fmt}</time></p>
+    <h3><a class="stretched" href={`/blog/${slug}/`}>{title}</a></h3>
+    {description && <p class="muted post-card__desc">{description}</p>}
+    <span class="more">Read more →</span>
+  </div>
+</article>
+<style>
+  .post-card { padding: 0; overflow: hidden; }
+  .post-card__img { aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy-100); }
+  .post-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .post-card__body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .post-card__meta { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+  .post-card h3 { font-size: 1.15rem; }
+  .post-card__desc { font-size: 0.93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

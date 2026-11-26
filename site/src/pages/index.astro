@@ -1,0 +1,266 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import TeamCard from '../components/TeamCard.astro';
+import PostCard from '../components/PostCard.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, REVIEW_MODE } from '../config/site';
+import { PRACTICE_GROUPS } from '../data/nav';
+import { PATHWAYS, WHY, TESTIMONIALS, HOME_FAQ_IDS } from '../data/home';
+
+const team = (await getCollection('team')).filter((t) => t.data.department === 'attorneys').sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.noindex && (REVIEW_MODE || !p.data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+<BaseLayout
+  title="Turks and Caicos Lawyers | F Chambers Attorneys at Law, Providenciales"
+  description="F Chambers is an award-winning Providenciales law firm advising local and international clients on Turks and Caicos real estate, business, immigration, litigation, criminal defence, employment, family and estates."
+  image="/images/site/og-default.jpg"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"><img src="/images/site/about-image-1024x683.webp" alt="" width="1024" height="683" fetchpriority="high" /></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Providenciales · Turks &amp; Caicos Islands</span>
+        <h1>Turks &amp; Caicos lawyers for business, property and immigration</h1>
+        <p class="lead">Award-winning legal advice for local and international clients – from buying a villa or starting a company to work permits, disputes and criminal defence. Clear advice, direct attorney access, and support wherever you are in the world.</p>
+        <div class="btn-row">
+          <a href={SITE.links.intake} class="btn btn--gold" rel="noopener" target="_blank"><Icon name="calendar" /> Book a consultation</a>
+          <a href={`tel:${SITE.phone.tel}`} class="btn btn--ghost-light"><Icon name="phone" /> {SITE.phone.display}</a>
+          <a href={SITE.whatsapp.link} class="btn btn--whatsapp" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp</a>
+        </div>
+      </div>
+      <ul class="hero__trust" aria-label="Why clients choose F Chambers">
+        <li><Icon name="award" /><span><strong>Award-winning</strong> employment &amp; immigration practice</span></li>
+        <li><Icon name="globe" /><span><strong>International clients</strong> across the US, Canada, UK &amp; Caribbean</span></li>
+        <li><Icon name="gavel" /><span><strong>Court of Appeal &amp; Privy Council</strong> experience</span></li>
+        <li><Icon name="network" /><span><strong>Nextlaw / Dentons</strong> global referral network</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How can we help?</span>
+        <h2>Tell us what you need – we’ll take it from there</h2>
+        <p class="lead">Choose the situation closest to yours to see how we help, the questions clients ask most, and who you’ll work with.</p>
+      </div>
+      <div class="grid grid--3">
+        {PATHWAYS.map((p) => (
+          <div class:list={['card card--link pathway', { 'pathway--urgent': p.urgent }]}>
+            <div class="icon-badge"><Icon name={p.icon} /></div>
+            <h3><a class="stretched" href={p.href}>{p.title}</a></h3>
+            <p class="muted">{p.text}</p>
+            <span class="more">{p.urgent ? 'Get urgent help →' : 'See how we help →'}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- IMMIGRATION ACT CALLOUT -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="callout">
+        <div>
+          <span class="eyebrow">New law</span>
+          <h2>The Immigration Act 2026 changes residency and work permits</h2>
+          <p>Investment-based permanent residence is being replaced by a new 25-year Long Term Residence Permit, and work permits face new time limits. If you hold a permit, are planning to invest, or employ non-Islanders, check how the changes affect you.</p>
+        </div>
+        <a href="/immigration-law/" class="btn btn--navy">What it means for you <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Practice areas</span>
+        <h2>Full-service legal support in the Turks and Caicos Islands</h2>
+      </div>
+      <div class="practice-grid">
+        {PRACTICE_GROUPS.map((g) => (
+          <div class="practice-col">
+            <a href={g.href} class="practice-col__title"><span class="icon-badge"><Icon name={g.icon} /></span>{g.label}</a>
+            <ul>{g.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--navy">
+    <div class="container why">
+      <div class="why__intro">
+        <span class="eyebrow">Why F Chambers</span>
+        <h2>Local insight. International standard.</h2>
+        <p>F Chambers is a Providenciales firm with a liberal tradition of defending freedom and citizens’ rights – regardless of the popularity of the cause or the client – and a commercial practice trusted by investors, developers and lenders.</p>
+        <ul class="awards">
+          {SITE.awards.map((a) => <li><Icon name="award" size={20} /><span>{a.title}<small>{a.by}</small></span></li>)}
+        </ul>
+      </div>
+      <div class="why__grid">
+        {WHY.map((w, i) => (
+          <div class="why__item">
+            <span class="why__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow">Our people</span>
+          <h2>Meet the team</h2>
+          <p class="lead">Attorneys called to the Bars of the Turks and Caicos Islands, England &amp; Wales, Jamaica and Trinidad &amp; Tobago, supported by our corporate and immigration specialists.</p>
+        </div>
+        <a href="/about/" class="btn btn--ghost">Full team <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {team.map((t) => <TeamCard slug={t.id} name={t.data.name} role={t.data.role} photo={t.data.photo} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--gold">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Client stories</span>
+        <h2>What our clients say</h2>
+      </div>
+      <div class="grid grid--2">
+        {TESTIMONIALS.map((t) => (
+          <figure class="quote card">
+            <Icon name="quote" size={30} class="quote__icon" />
+            <div class="stars" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</div>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <figcaption>— {t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="center" style="margin-top:28px"><a class="btn btn--ghost" href="/reviews/">Read more reviews</a></p>
+    </div>
+  </section>
+
+  <!-- LEGAL SYSTEM (AEO) -->
+  <section class="section section--paper">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">Know before you go</span>
+        <h2>Which laws apply in the Turks and Caicos Islands?</h2>
+        <p class="answer-box">The Turks and Caicos Islands are a British Overseas Territory. Their legal system is based on <strong>English common law</strong>, supplemented by local Ordinances passed by the House of Assembly. Cases are heard by the TCI courts, with appeals to the Court of Appeal and, in some cases, the Privy Council in London.</p>
+        <p>For investors and families moving to the islands this means a familiar, predictable framework – but with important local rules on land, licensing, immigration and tax that differ from the UK, US and Canada. Speaking to a local attorney early avoids costly mistakes.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>No</strong><span>personal income, corporate, capital gains or inheritance tax</span></li>
+        <li><strong>USD</strong><span>official currency</span></li>
+        <li><strong>Common law</strong><span>English-based legal system and registered land titles</span></li>
+        <li><strong>Work permit</strong><span>needed even to work in a business you own</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow">FAQs</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <FaqList ids={HOME_FAQ_IDS} />
+      <p style="margin-top:24px"><a class="btn btn--ghost" href="/faqs/">All legal FAQs <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow">Insights</span>
+          <h2>Latest legal insights</h2>
+        </div>
+        <a href="/blog/" class="btn btn--ghost">All insights <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">
+        {posts.map((p) => <PostCard slug={p.id} title={p.data.title} description={p.data.description} date={p.data.pubDate} image={p.data.heroImage} guide={p.data.guide} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--navy-950); color: #d3dbea; }
+  .hero__bg { position: absolute; inset: 0; }
+  .hero__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .22; filter: grayscale(.3); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,18,38,.97) 30%, rgba(11,26,52,.75) 70%, rgba(11,26,52,.55)); }
+  .hero__inner { position: relative; z-index: 1; display: grid; gap: 40px; padding-block: clamp(64px, 10vw, 132px); align-items: end; }
+  @media (min-width: 1080px) { .hero__inner { grid-template-columns: 1.6fr 1fr; } }
+  .hero h1 { color: #fff; max-width: 780px; }
+  .hero .lead { color: #c9d2e3; max-width: 680px; margin-bottom: 30px; }
+  .hero__trust { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .hero__trust li { display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; font-size: 0.95rem; backdrop-filter: blur(4px); }
+  .hero__trust :global(svg) { color: var(--gold-300); flex: none; }
+  .hero__trust strong { color: #fff; }
+
+  .pathway--urgent { border-color: #f0c4c4; }
+  .pathway--urgent .icon-badge { background: #fdecec; color: var(--danger); }
+  .pathway--urgent .more { color: var(--danger); }
+
+  .callout { display: grid; gap: 20px; align-items: center; background: var(--gold-100); border: 1px solid var(--gold-300); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); }
+  @media (min-width: 900px) { .callout { grid-template-columns: 1fr auto; } }
+  .callout h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+  .callout p { margin: 0; color: var(--ink-soft); max-width: 760px; }
+
+  .practice-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .practice-col__title { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--navy-900); text-decoration: none; margin-bottom: 12px; }
+  .practice-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .practice-col li a { color: var(--ink-soft); text-decoration: none; font-size: 0.97rem; }
+  .practice-col li a:hover { color: var(--navy-700); text-decoration: underline; }
+
+  .why { display: grid; gap: 48px; }
+  @media (min-width: 1000px) { .why { grid-template-columns: 1fr 1.5fr; } }
+  .why__grid { display: grid; gap: 28px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .why__num { font-family: var(--font-serif); color: var(--gold-500); font-size: 1.1rem; }
+  .why__item h3 { font-size: 1.2rem; margin: 6px 0 8px; }
+  .why__item p { color: #b9c3d8; margin: 0; font-size: 0.97rem; }
+  .awards { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+  .awards li { display: flex; gap: 12px; align-items: flex-start; color: #fff; font-weight: 550; }
+  .awards :global(svg) { color: var(--gold-300); flex: none; margin-top: 3px; }
+  .awards small { display: block; color: #9fabc3; font-weight: 400; }
+
+  .split { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; max-width: none; }
+  .split > div { max-width: 720px; }
+
+  .quote { position: relative; margin: 0; }
+  .quote :global(.quote__icon) { color: var(--gold-300); }
+  .stars { display: flex; gap: 2px; color: var(--gold-500); margin: 10px 0; }
+  .stars :global(svg) { fill: currentColor; }
+  .quote blockquote { margin: 0 0 12px; font-size: 1.05rem; }
+  .quote figcaption { font-weight: 600; color: var(--navy-800); }
+
+  .two-col { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1.4fr 1fr; } }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .facts li { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .facts strong { display: block; font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy-900); }
+  .facts span { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.4; display: block; }
+</style>

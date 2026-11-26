@@ -1,0 +1,35 @@
+---
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string; urgent?: boolean }
+const { title = 'Book a consultation', text = 'Get advice from an attorney who practises Turks and Caicos law every day.', urgent = false } = Astro.props;
+---
+<aside class="consult card" aria-label="Contact F Chambers">
+  {urgent && (
+    <p class="consult__urgent"><Icon name="alert" size={18} /> <span><strong>Urgent?</strong> Arrests, court deadlines and immigration detentions – call now.</span></p>
+  )}
+  <h2 class="consult__h">{title}</h2>
+  <p class="muted">{text}</p>
+  <div class="consult__actions">
+    <a href={SITE.links.intake} class="btn btn--gold" rel="noopener" target="_blank"><Icon name="calendar" /> Start your enquiry</a>
+    <a href={`tel:${SITE.phone.tel}`} class="btn btn--navy"><Icon name="phone" /> {SITE.phone.display}</a>
+    <a href={SITE.whatsapp.link} class="btn btn--whatsapp" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp</a>
+  </div>
+  <ul class="consult__facts">
+    <li><Icon name="video" size={16} /> In person or by video call</li>
+    <li><Icon name="globe" size={16} /> Clients across the US, Canada, UK & Caribbean</li>
+    <li><Icon name="lock" size={16} /> Confidential – conflict check first</li>
+  </ul>
+  <p class="consult__fee">{SITE.consultation.feeNote}</p>
+</aside>
+<style>
+  .consult { border-top: 4px solid var(--gold-500); }
+  .consult__h { font-size: 1.45rem; margin-bottom: 0.3em; }
+  .consult__actions { display: grid; gap: 10px; margin: 18px 0; }
+  .consult__facts { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+  .consult__facts li { display: flex; gap: 8px; align-items: center; }
+  .consult__facts :global(svg) { color: var(--gold-600); flex: none; }
+  .consult__fee { font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+  .consult__urgent { display: flex; gap: 8px; background: #fdecec; color: var(--danger); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; }
+  .consult__urgent :global(svg) { flex: none; margin-top: 2px; }
+</style>

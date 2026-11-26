@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { REVIEW_MODE } from '../config/site';
+const practice = (await getCollection('practice')).filter((p) => REVIEW_MODE || !p.data.draft).sort((a, b) => a.data.path.localeCompare(b.data.path));
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const pages = await getCollection('pages');
+const guides = (await getCollection('blog')).filter((p) => p.data.guide && (REVIEW_MODE || !p.data.draft));
+---
+<BaseLayout title="Site Map" description="Every page on the F Chambers website: practice areas, team, legal FAQs, guides and firm information.">
+  <section class="page-hero"><div class="container"><Breadcrumbs items={[{ label: 'Site Map' }]} /><h1>Site map</h1></div></section>
+  <section class="section"><div class="container grid grid--3 sm">
+    <div><h2>Firm</h2><ul>
+      <li><a href="/">Home</a></li><li><a href="/about/">About &amp; Team</a></li><li><a href="/practice-areas/">Practice Areas</a></li>
+      <li><a href="/faqs/">Legal FAQs</a></li><li><a href="/blog/">Insights</a></li><li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/contact/">Contact</a></li><li><a href="/client-resources/">Client Resources</a></li>
+      {pages.map((p) => <li><a href={`/${p.data.path}/`}>{p.data.title}</a></li>)}
+    </ul></div>
+    <div><h2>Practice areas</h2><ul>{practice.map((p) => <li><a href={`/${p.data.path}/`}>{p.data.navTitle}</a></li>)}</ul></div>
+    <div><h2>Team</h2><ul>{team.map((t) => <li><a href={`/about/${t.id}/`}>{t.data.name}</a></li>)}</ul>
+      <h2>Guides</h2><ul>{guides.map((g) => <li><a href={`/blog/${g.id}/`}>{g.data.title}</a></li>)}</ul></div>
+  </div></section>
+</BaseLayout>
+<style>.sm ul { padding-left: 1.1em; } .sm li { margin-bottom: 6px; } .sm h2 { font-size: 1.4rem; margin-top: 8px; }</style>

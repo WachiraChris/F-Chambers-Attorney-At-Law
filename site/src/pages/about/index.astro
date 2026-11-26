@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TeamCard from '../../components/TeamCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config/site';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const DEPTS = [
+  { key: 'attorneys', label: 'Partners, associates & affiliates' },
+  { key: 'corporate', label: 'F Corporate' },
+  { key: 'immigration', label: 'Immigration services' },
+  { key: 'administration', label: 'Administration' },
+];
+---
+<BaseLayout title="About F Chambers & Our Team | Turks & Caicos Attorneys" description="Meet the attorneys and specialists of F Chambers, Providenciales – called to the Bars of the Turks and Caicos Islands, England & Wales, Jamaica and Trinidad & Tobago.">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'About & Team' }]} />
+      <h1>About F Chambers</h1>
+      <p class="lead">Our vision is to be the leading law firm in the Turks and Caicos Islands: providing quality, professional representation and advice to personal and corporate clients, at home and abroad, and securing just outcomes in the courtroom and at the deal-making table.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container about-intro">
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>Led by managing partner <a href="/about/mark-anthony-fulford/">Mark Anthony Fulford</a>, F Chambers has served the Turks and Caicos Islands for more than a decade from our offices on Leeward Highway, Providenciales. Alongside the law firm, <strong>F Corporate</strong> provides company formation and management services, and our immigration division handles work permits and residency.</p>
+        <p>Our attorneys are called to the Bars of the Turks and Caicos Islands, England &amp; Wales, Jamaica and Trinidad &amp; Tobago, and we work with leading international counsel, including Jerome Lynch KC, on the most complex cases. Through the Nextlaw referral network we can connect clients with trusted lawyers worldwide.</p>
+        <p>We are fearlessly committed to human rights and to a liberal tradition of defending freedom and citizens’ rights, irrespective of the popularity of the cause or the client. <a href="/values/">Read our values</a> and how we <a href="/community-giving/">give back to the community</a>.</p>
+      </div>
+      <figure class="about-img"><img src="/images/site/about-image-1024x683.webp" alt="Reception at the F Chambers office in Providenciales" width="1024" height="683" loading="lazy" /></figure>
+    </div>
+    <div class="container">
+      <ul class="stats">
+        {SITE.awards.map((a) => <li><Icon name="award" /><span><strong>{a.title}</strong>{a.by}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {DEPTS.map((d) => {
+    const people = team.filter((t) => t.data.department === d.key);
+    return people.length ? (
+      <section class="section section--tight">
+        <div class="container">
+          <h2>{d.label}</h2>
+          <div class="grid grid--4">
+            {people.map((t) => <TeamCard slug={t.id} name={t.data.name} role={t.data.role} photo={t.data.photo} />)}
+          </div>
+        </div>
+      </section>
+    ) : null;
+  })}
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="card join">
+        <div>
+          <h2>Join our team</h2>
+          <p class="muted">We are always looking for talented attorneys, paralegals and support staff.</p>
+        </div>
+        <a href="/who-we-need/" class="btn btn--navy">Careers at F Chambers</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .about-intro { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 980px) { .about-intro { grid-template-columns: 1.3fr 1fr; } }
+  .about-img img { border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+  .about-img { margin: 0; }
+  .stats { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .stats li { display: flex; gap: 12px; align-items: flex-start; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; font-size: 0.9rem; color: var(--ink-soft); }
+  .stats :global(svg) { color: var(--gold-600); flex: none; }
+  .stats strong { display: block; color: var(--navy-900); font-size: 1rem; }
+  .join { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  .join h2 { margin-bottom: 4px; }
+  .join p { margin: 0; }
+</style>
